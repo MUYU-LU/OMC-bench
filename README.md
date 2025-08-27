@@ -230,7 +230,7 @@ python compare_metrics_phonon.py phonon_benchmark_summary_ref.csv results/task_4
 
 **脚本**：`batch_optimize.py`
 
-**命令示例**：
+**命令示例**：<br>
 #气体结构优化#
 ```bash
 python batch_optimize.py \
