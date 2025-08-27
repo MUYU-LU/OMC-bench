@@ -224,6 +224,41 @@ python compare_metrics_phonon.py phonon_benchmark_summary_ref.csv results/task_4
 
 ---
 
+### 【任务5】升华焓计算评测
+
+#### 1. 结构优化
+
+**脚本**：`batch_optimize.py`
+
+**命令示例**：
+#气体结构优化#
+```bash
+python batch_optimize.py \
+    --input_dir X23_init_str/gas \
+    --output_dir results/task_5/gas \
+    --model_name mace_mp \
+    --config_json calculator_defs.json \
+    --fmax 0.01 \
+    --max_steps 3000 \
+    --gpus 0 1 2 3 4 5 6 7 \
+    --n_jobs 16
+```
+#固体结构优化#
+```bash
+python batch_optimize.py \
+    --input_dir X23_init_str/solid \
+    --output_dir results/task_5/solid \
+    --model_name mace_mp \
+    --config_json calculator_defs.json \
+    --fmax 0.01 \
+    --max_steps 3000 \
+    --gpus 0 1 2 3 4 5 6 7 \
+    --n_jobs 16
+```
+
+#### 2. 振动能计算
+
+
 ## 5. 关键文件格式举例
 
 ### 1) `calculator_defs.json`
