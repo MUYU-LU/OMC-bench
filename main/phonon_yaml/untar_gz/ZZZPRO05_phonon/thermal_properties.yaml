@@ -1,0 +1,621 @@
+# Thermal properties / unit cell (natom)
+
+unit:
+  temperature:   K
+  free_energy:   kJ/mol
+  entropy:       J/K/mol
+  heat_capacity: J/K/mol
+
+natom: 48   
+cutoff_frequency: 0.00000
+num_modes: 1152000
+num_integrated_modes: 1152000
+
+zero_point_energy:     819.6717803
+
+thermal_properties:
+- temperature:         0.0000000
+  free_energy:       819.6717803
+  entropy:             0.0000000
+  heat_capacity:       0.0000000
+  energy:            819.6717803
+
+- temperature:        10.0000000
+  free_energy:       819.6439922
+  entropy:            11.2386042
+  heat_capacity:      31.7194276
+  energy:            819.7563782
+
+- temperature:        20.0000000
+  free_energy:       819.3261213
+  entropy:            55.0452104
+  heat_capacity:      97.8630293
+  energy:            820.4270255
+
+- temperature:        30.0000000
+  free_energy:       818.5332229
+  entropy:           103.0731806
+  heat_capacity:     139.1580554
+  energy:            821.6254183
+
+- temperature:        40.0000000
+  free_energy:       817.2769494
+  entropy:           147.5596572
+  heat_capacity:     170.6624275
+  energy:            823.1793357
+
+- temperature:        50.0000000
+  free_energy:       815.5935338
+  entropy:           188.5954051
+  heat_capacity:     197.4745193
+  energy:            825.0233041
+
+- temperature:        60.0000000
+  free_energy:       813.5147766
+  entropy:           226.7068487
+  heat_capacity:     220.7902680
+  energy:            827.1171875
+
+- temperature:        70.0000000
+  free_energy:       811.0677145
+  entropy:           262.3206971
+  heat_capacity:     241.4171343
+  energy:            829.4301633
+
+- temperature:        80.0000000
+  free_energy:       808.2755013
+  entropy:           295.7910435
+  heat_capacity:     260.0142183
+  energy:            831.9387847
+
+- temperature:        90.0000000
+  free_energy:       805.1580458
+  entropy:           327.4140609
+  heat_capacity:     277.0657886
+  energy:            834.6253113
+
+- temperature:       100.0000000
+  free_energy:       801.7325536
+  entropy:           357.4356087
+  heat_capacity:     292.9186886
+  energy:            837.4761145
+
+- temperature:       110.0000000
+  free_energy:       798.0139881
+  entropy:           386.0597207
+  heat_capacity:     307.8315217
+  energy:            840.4805573
+
+- temperature:       120.0000000
+  free_energy:       794.0154455
+  entropy:           413.4570849
+  heat_capacity:     322.0083971
+  energy:            843.6302957
+
+- temperature:       130.0000000
+  free_energy:       789.7484517
+  entropy:           439.7721707
+  heat_capacity:     335.6169247
+  energy:            846.9188339
+
+- temperature:       140.0000000
+  free_energy:       785.2231955
+  entropy:           465.1286561
+  heat_capacity:     348.7966211
+  energy:            850.3412074
+
+- temperature:       150.0000000
+  free_energy:       780.4487162
+  entropy:           489.6333831
+  heat_capacity:     361.6628009
+  energy:            853.8937237
+
+- temperature:       160.0000000
+  free_energy:       775.4330562
+  entropy:           513.3792226
+  heat_capacity:     374.3088310
+  energy:            857.5737318
+
+- temperature:       170.0000000
+  free_energy:       770.1833902
+  entropy:           536.4471925
+  heat_capacity:     386.8080480
+  energy:            861.3794129
+
+- temperature:       180.0000000
+  free_energy:       764.7061350
+  entropy:           558.9080812
+  heat_capacity:     399.2157799
+  energy:            865.3095896
+
+- temperature:       190.0000000
+  free_energy:       759.0070451
+  entropy:           580.8237454
+  heat_capacity:     411.5715266
+  energy:            869.3635567
+
+- temperature:       200.0000000
+  free_energy:       753.0912967
+  entropy:           602.2481891
+  heat_capacity:     423.9012161
+  energy:            873.5409345
+
+- temperature:       210.0000000
+  free_energy:       746.9635611
+  entropy:           623.2284891
+  heat_capacity:     436.2194301
+  energy:            877.8415438
+
+- temperature:       220.0000000
+  free_energy:       740.6280703
+  entropy:           643.8056056
+  heat_capacity:     448.5315094
+  energy:            882.2653035
+
+- temperature:       230.0000000
+  free_energy:       734.0886739
+  entropy:           664.0151032
+  heat_capacity:     460.8354820
+  energy:            886.8121476
+
+- temperature:       240.0000000
+  free_energy:       727.3488904
+  entropy:           683.8877954
+  heat_capacity:     473.1237794
+  energy:            891.4819613
+
+- temperature:       250.0000000
+  free_energy:       720.4119514
+  entropy:           703.4503236
+  heat_capacity:     485.3847306
+  energy:            896.2745324
+
+- temperature:       260.0000000
+  free_energy:       713.2808408
+  entropy:           722.7256761
+  heat_capacity:     497.6038352
+  energy:            901.1895166
+
+- temperature:       270.0000000
+  free_energy:       705.9583289
+  entropy:           741.7336540
+  heat_capacity:     509.7648278
+  energy:            906.2264154
+
+- temperature:       280.0000000
+  free_energy:       698.4470020
+  entropy:           760.4912869
+  heat_capacity:     521.8505500
+  energy:            911.3845623
+
+- temperature:       290.0000000
+  free_energy:       690.7492886
+  entropy:           779.0132036
+  heat_capacity:     533.8436509
+  energy:            916.6631177
+
+- temperature:       300.0000000
+  free_energy:       682.8674816
+  entropy:           797.3119609
+  heat_capacity:     545.7271356
+  energy:            922.0610699
+
+- temperature:       310.0000000
+  free_energy:       674.8037572
+  entropy:           815.3983343
+  heat_capacity:     557.4847828
+  energy:            927.5772408
+
+- temperature:       320.0000000
+  free_energy:       666.5601919
+  entropy:           833.2815737
+  heat_capacity:     569.1014516
+  energy:            933.2102954
+
+- temperature:       330.0000000
+  free_energy:       658.1387762
+  entropy:           850.9696284
+  heat_capacity:     580.5632936
+  energy:            938.9587536
+
+- temperature:       340.0000000
+  free_energy:       649.5414270
+  entropy:           868.4693431
+  heat_capacity:     591.8578886
+  energy:            944.8210037
+
+- temperature:       350.0000000
+  free_energy:       640.7699973
+  entropy:           885.7866284
+  heat_capacity:     602.9743161
+  energy:            950.7953173
+
+- temperature:       360.0000000
+  free_energy:       631.8262854
+  entropy:           902.9266090
+  heat_capacity:     613.9031780
+  energy:            956.8798646
+
+- temperature:       370.0000000
+  free_energy:       622.7120412
+  entropy:           919.8937512
+  heat_capacity:     624.6365800
+  energy:            963.0727292
+
+- temperature:       380.0000000
+  free_energy:       613.4289734
+  entropy:           936.6919729
+  heat_capacity:     635.1680841
+  energy:            969.3719230
+
+- temperature:       390.0000000
+  free_energy:       603.9787533
+  entropy:           953.3247375
+  heat_capacity:     645.4926386
+  energy:            975.7754009
+
+- temperature:       400.0000000
+  free_energy:       594.3630198
+  entropy:           969.7951339
+  heat_capacity:     655.6064914
+  energy:            982.2810733
+
+- temperature:       410.0000000
+  free_energy:       584.5833825
+  entropy:           986.1059445
+  heat_capacity:     665.5070947
+  energy:            988.8868197
+
+- temperature:       420.0000000
+  free_energy:       574.6414244
+  entropy:          1002.2597026
+  heat_capacity:     675.1930017
+  energy:            995.5904995
+
+- temperature:       430.0000000
+  free_energy:       564.5387042
+  entropy:          1018.2587403
+  heat_capacity:     684.6637626
+  energy:           1002.3899625
+
+- temperature:       440.0000000
+  free_energy:       554.2767581
+  entropy:          1034.1052293
+  heat_capacity:     693.9198196
+  energy:           1009.2830590
+
+- temperature:       450.0000000
+  free_energy:       543.8571013
+  entropy:          1049.8012134
+  heat_capacity:     702.9624054
+  energy:           1016.2676473
+
+- temperature:       460.0000000
+  free_energy:       533.2812290
+  entropy:          1065.3486366
+  heat_capacity:     711.7934447
+  energy:           1023.3416018
+
+- temperature:       470.0000000
+  free_energy:       522.5506175
+  entropy:          1080.7493657
+  heat_capacity:     720.4154617
+  energy:           1030.5028194
+
+- temperature:       480.0000000
+  free_energy:       511.6667246
+  entropy:          1096.0052079
+  heat_capacity:     728.8314928
+  energy:           1037.7492244
+
+- temperature:       490.0000000
+  free_energy:       500.6309904
+  entropy:          1111.1179259
+  heat_capacity:     737.0450063
+  energy:           1045.0787741
+
+- temperature:       500.0000000
+  free_energy:       489.4448374
+  entropy:          1126.0892495
+  heat_capacity:     745.0598281
+  energy:           1052.4894622
+
+- temperature:       510.0000000
+  free_energy:       478.1096711
+  entropy:          1140.9208843
+  heat_capacity:     752.8800742
+  energy:           1059.9793221
+
+- temperature:       520.0000000
+  free_energy:       466.6268797
+  entropy:          1155.6145189
+  heat_capacity:     760.5100902
+  energy:           1067.5464296
+
+- temperature:       530.0000000
+  free_energy:       454.9978351
+  entropy:          1170.1718297
+  heat_capacity:     767.9543965
+  energy:           1075.1889048
+
+- temperature:       540.0000000
+  free_energy:       443.2238920
+  entropy:          1184.5944851
+  heat_capacity:     775.2176400
+  energy:           1082.9049139
+
+- temperature:       550.0000000
+  free_energy:       431.3063887
+  entropy:          1198.8841475
+  heat_capacity:     782.3045511
+  energy:           1090.6926699
+
+- temperature:       560.0000000
+  free_energy:       419.2466468
+  entropy:          1213.0424755
+  heat_capacity:     789.2199061
+  energy:           1098.5504331
+
+- temperature:       570.0000000
+  free_energy:       407.0459715
+  entropy:          1227.0711239
+  heat_capacity:     795.9684953
+  energy:           1106.4765121
+
+- temperature:       580.0000000
+  free_energy:       394.7056511
+  entropy:          1240.9717447
+  heat_capacity:     802.5550941
+  energy:           1114.4692630
+
+- temperature:       590.0000000
+  free_energy:       382.2269578
+  entropy:          1254.7459864
+  heat_capacity:     808.9844396
+  energy:           1122.5270898
+
+- temperature:       600.0000000
+  free_energy:       369.6111472
+  entropy:          1268.3954935
+  heat_capacity:     815.2612104
+  energy:           1130.6484433
+
+- temperature:       610.0000000
+  free_energy:       356.8594583
+  entropy:          1281.9219057
+  heat_capacity:     821.3900095
+  energy:           1138.8318208
+
+- temperature:       620.0000000
+  free_energy:       343.9731139
+  entropy:          1295.3268570
+  heat_capacity:     827.3753508
+  energy:           1147.0757653
+
+- temperature:       630.0000000
+  free_energy:       330.9533206
+  entropy:          1308.6119742
+  heat_capacity:     833.2216476
+  energy:           1155.3788643
+
+- temperature:       640.0000000
+  free_energy:       317.8012685
+  entropy:          1321.7788760
+  heat_capacity:     838.9332040
+  energy:           1163.7397491
+
+- temperature:       650.0000000
+  free_energy:       304.5181317
+  entropy:          1334.8291715
+  heat_capacity:     844.5142081
+  energy:           1172.1570932
+
+- temperature:       660.0000000
+  free_energy:       291.1050684
+  entropy:          1347.7644595
+  heat_capacity:     849.9687272
+  energy:           1180.6296117
+
+- temperature:       670.0000000
+  free_energy:       277.5632206
+  entropy:          1360.5863264
+  heat_capacity:     855.3007041
+  energy:           1189.1560593
+
+- temperature:       680.0000000
+  free_energy:       263.8937147
+  entropy:          1373.2963460
+  heat_capacity:     860.5139555
+  energy:           1197.7352300
+
+- temperature:       690.0000000
+  free_energy:       250.0976613
+  entropy:          1385.8960778
+  heat_capacity:     865.6121709
+  energy:           1206.3659550
+
+- temperature:       700.0000000
+  free_energy:       236.1761556
+  entropy:          1398.3870660
+  heat_capacity:     870.5989127
+  energy:           1215.0471019
+
+- temperature:       710.0000000
+  free_energy:       222.1302774
+  entropy:          1410.7708391
+  heat_capacity:     875.4776175
+  energy:           1223.7775731
+
+- temperature:       720.0000000
+  free_energy:       207.9610912
+  entropy:          1423.0489083
+  heat_capacity:     880.2515971
+  energy:           1232.5563051
+
+- temperature:       730.0000000
+  free_energy:       193.6696466
+  entropy:          1435.2227672
+  heat_capacity:     884.9240416
+  energy:           1241.3822666
+
+- temperature:       740.0000000
+  free_energy:       179.2569783
+  entropy:          1447.2938912
+  heat_capacity:     889.4980211
+  energy:           1250.2544578
+
+- temperature:       750.0000000
+  free_energy:       164.7241064
+  entropy:          1459.2637365
+  heat_capacity:     893.9764896
+  energy:           1259.1719087
+
+- temperature:       760.0000000
+  free_energy:       150.0720364
+  entropy:          1471.1337399
+  heat_capacity:     898.3622876
+  energy:           1268.1336787
+
+- temperature:       770.0000000
+  free_energy:       135.3017596
+  entropy:          1482.9053182
+  heat_capacity:     902.6581461
+  energy:           1277.1388547
+
+- temperature:       780.0000000
+  free_energy:       120.4142534
+  entropy:          1494.5798681
+  heat_capacity:     906.8666902
+  energy:           1286.1865506
+
+- temperature:       790.0000000
+  free_energy:       105.4104811
+  entropy:          1506.1587655
+  heat_capacity:     910.9904425
+  energy:           1295.2759059
+
+- temperature:       800.0000000
+  free_energy:        90.2913924
+  entropy:          1517.6433655
+  heat_capacity:     915.0318276
+  energy:           1304.4060849
+
+- temperature:       810.0000000
+  free_energy:        75.0579237
+  entropy:          1529.0350024
+  heat_capacity:     918.9931752
+  energy:           1313.5762756
+
+- temperature:       820.0000000
+  free_energy:        59.7109979
+  entropy:          1540.3349892
+  heat_capacity:     922.8767244
+  energy:           1322.7856890
+
+- temperature:       830.0000000
+  free_energy:        44.2515251
+  entropy:          1551.5446179
+  heat_capacity:     926.6846273
+  energy:           1332.0335580
+
+- temperature:       840.0000000
+  free_energy:        28.6804025
+  entropy:          1562.6651593
+  heat_capacity:     930.4189527
+  energy:           1341.3191363
+
+- temperature:       850.0000000
+  free_energy:        12.9985147
+  entropy:          1573.6978632
+  heat_capacity:     934.0816899
+  energy:           1350.6416984
+
+- temperature:       860.0000000
+  free_energy:        -2.7932661
+  entropy:          1584.6439581
+  heat_capacity:     937.6747520
+  energy:           1360.0005379
+
+- temperature:       870.0000000
+  free_energy:       -18.6940798
+  entropy:          1595.5046519
+  heat_capacity:     941.1999796
+  energy:           1369.3949673
+
+- temperature:       880.0000000
+  free_energy:       -34.7030784
+  entropy:          1606.2811315
+  heat_capacity:     944.6591436
+  energy:           1378.8243173
+
+- temperature:       890.0000000
+  free_energy:       -50.8194256
+  entropy:          1616.9745632
+  heat_capacity:     948.0539491
+  energy:           1388.2879357
+
+- temperature:       900.0000000
+  free_energy:       -67.0422967
+  entropy:          1627.5860932
+  heat_capacity:     951.3860379
+  energy:           1397.7851872
+
+- temperature:       910.0000000
+  free_energy:       -83.3708782
+  entropy:          1638.1168471
+  heat_capacity:     954.6569920
+  energy:           1407.3154527
+
+- temperature:       920.0000000
+  free_energy:       -99.8043680
+  entropy:          1648.5679309
+  heat_capacity:     957.8683356
+  energy:           1416.8781284
+
+- temperature:       930.0000000
+  free_energy:      -116.3419749
+  entropy:          1658.9404306
+  heat_capacity:     961.0215387
+  energy:           1426.4726256
+
+- temperature:       940.0000000
+  free_energy:      -132.9829183
+  entropy:          1669.2354131
+  heat_capacity:     964.1180190
+  energy:           1436.0983701
+
+- temperature:       950.0000000
+  free_energy:      -149.7264283
+  entropy:          1679.4539260
+  heat_capacity:     967.1591449
+  energy:           1445.7548015
+
+- temperature:       960.0000000
+  free_energy:      -166.5717453
+  entropy:          1689.5969981
+  heat_capacity:     970.1462372
+  energy:           1455.4413729
+
+- temperature:       970.0000000
+  free_energy:      -183.5181201
+  entropy:          1699.6656397
+  heat_capacity:     973.0805720
+  energy:           1465.1575503
+
+- temperature:       980.0000000
+  free_energy:      -200.5648133
+  entropy:          1709.6608427
+  heat_capacity:     975.9633822
+  energy:           1474.9028125
+
+- temperature:       990.0000000
+  free_energy:      -217.7110954
+  entropy:          1719.5835815
+  heat_capacity:     978.7958600
+  energy:           1484.6766502
+
+- temperature:      1000.0000000
+  free_energy:      -234.9562466
+  entropy:          1729.4348124
+  heat_capacity:     981.5791584
+  energy:           1494.4785658

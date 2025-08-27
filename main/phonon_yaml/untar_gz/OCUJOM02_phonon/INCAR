@@ -1,0 +1,23 @@
+SYSTEM = Phonon SCF - displaced
+LPLANE   = .TRUE.
+NPAR     = 1
+KPAR     = 4
+ISIF    =  3
+ISYM    =  2
+SYMPREC =  1e-03
+NELM = 500
+NELMIN = 4
+ISPIN = 1
+
+ENCUT = 600
+EDIFF = 1E-8
+ISMEAR = 0
+SIGMA = 0.05
+IBRION = -1      # 静态
+NSW = 0
+PREC = Accurate
+LREAL = .FALSE.
+ADDGRID = .TRUE.
+LASPH = .TRUE.
+GGA = PE
+IVDW = 12
