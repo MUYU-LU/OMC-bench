@@ -1,0 +1,35 @@
+data_ULISAJ
+_symmetry_space_group_name_H-M    'P1'
+_symmetry_Int_Tables_number       1
+loop_
+_symmetry_equiv_pos_site_id
+_symmetry_equiv_pos_as_xyz
+1 x,y,z
+_cell_length_a                   9.36
+_cell_length_b                   8.83
+_cell_length_c                   4.13
+_cell_angle_alpha                90.0
+_cell_angle_beta                 91.5
+_cell_angle_gamma                90.0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+     1  O          0.37100000       0.00000000       0.32200000
+     2  O          0.62900000       0.00000000       0.67800000
+     3  O          0.87100000       0.50000000       0.32200000
+     4  O          0.12900000       0.50000000       0.67800000
+     5  C          0.41900000       0.13400000       0.49200000
+     6  C          0.58100000       0.13400000       0.50800000
+     7  C          0.91900000       0.63400000       0.49200000
+     8  C          0.08100000       0.63400000       0.50800000
+     9  C          0.58100000       0.86600000       0.50800000
+    10  C          0.41900000       0.86600000       0.49200000
+    11  C          0.08100000       0.36600000       0.50800000
+    12  C          0.91900000       0.36600000       0.49200000
+    13  Cl         0.10100000       0.00000000       0.09400000
+    14  Cl         0.89900000       0.00000000       0.90600000
+    15  Cl         0.60100000       0.50000000       0.09400000
+    16  Cl         0.39900000       0.50000000       0.90600000
