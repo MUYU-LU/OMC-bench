@@ -267,7 +267,7 @@ python gas_gha_batch.py \
 
 #固体振动能计算
 ```bash
-python solid_gha_batch.py \ 
+python solid_gha_batch.py \
     --input_dir results/task_5/solid/optimized_xyz \
     --model_name mace_mp \
     --config_json calculator_defs.json
