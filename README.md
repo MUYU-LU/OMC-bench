@@ -258,16 +258,20 @@ python batch_optimize.py \
 
 #### 2. 振动能计算
 #气体振动能计算
+```bash
 python gas_gha_batch.py \ 
     --input_dir results/task_5/gas/optimized_xyz \
     --model_name mace_mp \
     --config_json calculator_defs.json
+```
 
 #固体振动能计算
+```bash
 python solid_gha_batch.py \ 
     --input_dir results/task_5/solid/optimized_xyz \
     --model_name mace_mp \
     --config_json calculator_defs.json
+```
 
 ## 5. 关键文件格式举例
 
