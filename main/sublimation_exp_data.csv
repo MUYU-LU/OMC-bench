@@ -1,0 +1,187 @@
+OMC,Temperature,Sublimation enthalpy,Temperature range,Method,Year
+"1,4-Cyclohexanedione",289,84.4,n/a,C,1980-1990
+"1,4-Cyclohexanedione",298,75 (1),n/a,TE,1990-2000
+"1,4-Cyclohexanedione",298,84.2,n/a,ME,1980-1990
+Acetic acid,223,67.3 (1),213-230,"TE,ME",1970-1980
+Acetic acid,213,70 (1),213-230,"TE,ME",1970-1980
+Adamantane,308,58.3,n/a,n/a,2000-2010
+Adamantane,293,59.7,278-368,n/a,1980-1990
+Adamantane,343,55.3,328-373,A,1980-1990
+Adamantane,358,54.3,343-483,A,1980-1990
+Adamantane,300,59.5,278-443,n/a,1970-1980
+Adamantane,326,59.7(0.8),310-336,TSGC,1970-1980
+Adamantane,326,59.3(0.2),310-336,BG,1970-1980
+Adamantane,332,53.6,312-366,I,1970-1980
+Adamantane,333,58.6(0.6),313-353,DBM,1960-1970
+Adamantane,298,59.0,n/a,A,2000-2010
+Adamantane,298,53.0,n/a,CGC-DSC,1990-2000
+Adamantane,298,58.0,n/a,C,1980-1990
+Adamantane,298,59.6,n/a,H,1990-2000
+Adamantane,298,60.5(1),n/a,H,1990-2000
+Adamantane,298,54.8,n/a,H,1990-2000
+Adamantane,298,59.3(0.2),n/a,C,1970-1980
+Adamantane,298,59.5,n/a,n/a,1970-1980
+Adamantane,298,60.5(1),n/a,H,1990-2000
+Adamantane,298,62.3,n/a,n/a,1960-1970
+Ammonia,186,31.2,177-195,n/a,<1960
+Anthracene,369,97.6(1),339-399,ME,2000-2010
+Anthracene,337,97.9(0.6),320-355,n/a,2000-2010
+Anthracene,340,98.4(0.7),320-350,ME,2000-2010
+Anthracene,337,95.6(1),320-354,n/a,2000-2010
+Anthracene,350,98.8(0.4),340-360,ME,2000-2010
+Anthracene,358,102.5(2),348-368,ME,2000-2010
+Anthracene,455,94.5,423-488,MEM,1990-2000
+Anthracene,345,102.5,338-353,ME,1990-2000
+Anthracene,341,100.0(3),318-363,ME,1990-2000
+Anthracene,383,99.7,313-453,GS,1990-2000
+Anthracene,346,98.7,318-373,GS,1980-1990
+Anthracene,338,102.6,313-363,GS,1980-1990
+Anthracene,376,94.3,353-399,GS,1980-1990
+Anthracene,303,91.8(1),283-323,GS,1980-1990
+Anthracene,338,91.2,323-353,GS,1980-1990
+Anthracene,376,94.8,358-393,GS,1970-1980
+Anthracene,405,98.8(0.4),363-448,HSA,1970-1980
+Anthracene,350,97.2,328-372,ME,1970-1980
+Anthracene,303,95.8(6),283-323,LE,1970-1980
+Anthracene,392,101.0(0.5),353-432,ME,1970-1980
+Anthracene,393,99.7,n/a,C,1970-1980
+Anthracene,350,98.3(2),343-369,n/a,1970-1980
+Anthracene,337,90.0(1),327-346,TE,1960-1970
+Anthracene,338,103.4(3),303-373,n/a,1970-1980
+Anthracene,408,97.5(2),396-421,HSA,<1960
+Anthracene,346,102.1,339-353,n/a,<1960
+Anthracene,345,102.1(2),338-353,n/a,1970-1980
+Anthracene,364,92.0(2),n/a,ME,<1960
+Anthracene,353,90.4,n/a,ME,<1960
+Anthracene,353,93.3(4),n/a,n/a,<1960
+Anthracene,388,97.3(1),378-398,RG,<1960
+Anthracene,298,98.2,339-399,ME,1990-2000
+Anthracene,298,100.2(0.4),n/a,ME,1990-2000
+Anthracene,298,96.3(1),n/a,DSC,1990-2000
+Anthracene,298,99.4,n/a,CGC-DSC,1980-1990
+Anthracene,298,104.5(2),n/a,"TE,ME",1980-1990
+Anthracene,298,102.9(5),n/a,TE,1970-1980
+Benzene,265,41.7,258-273,n/a,1990-2000
+Benzene,264,45.2,223-279,A,1980-1990
+Benzene,278,45.1,n/a,n/a,1980-1990
+Benzene,193,53.9(0.8),n/a,n/a,1970-1980
+Benzene,193,49.4(0.4),n/a,n/a,1970-1980
+Benzene,279,45.6,221-268,MM,1970-1980
+Benzene,261,44.1,n/a,n/a,1960-1970
+Benzene,229,43.1,n/a,n/a,1960-1970
+Benzene,279,44.6,n/a,n/a,<1960
+Benzene,282,46.6,263-270,A,<1960
+Benzene,273,44.6,n/a,n/a,1970-1980
+Benzene,226,43.4,214-238,A,<1960
+Benzene,298,44.4,183-197,"TE,ME",1980-1990
+CO2,207,26.1,198-216,A,1980-1990
+CO2,86,27.2(0.4),70-102,LE,1970-1980
+CO2,188,25.9,179-198,n/a,<1960
+CO2,167,26.3,129-195,A,<1960
+CO2,195,25.2,154-196,n/a,<1960
+Cyanamide,290,75.9,227-289,"TE,ME",1980-1990
+Cyanamide,298,75.2,n/a,n/a,1980-1990
+Cytosine,365,167.7(0.5),320-410,"QR,ME",2000-2010
+Cytosine,515,151.7(0.7),505-525,GS,1990-2000
+Cytosine,453,147.2(3),423-483,ME,1980-1990
+Cytosine,298,155.0(3),n/a,n/a,1980-1990
+Cytosine,298,167.0(10),n/a,TE,1980-1990
+Cytosine,298,176.0(10),450-470,C,1980-1990
+Ethyl carbamate,265,77.7,256-273,"TE,ME",1980-1990
+Ethyl carbamate,322,71.9,n/a,n/a,1970-1980
+Ethyl carbamate,299,89.1(0.8),292-307,GS,<1960
+Ethyl carbamate,298,76.0,n/a,n/a,1980-1990
+Formamide,264,72.4,251-273,"TE,ME",1980-1990
+Formamide,276,71.7,n/a,n/a,1970-1980
+Formamide,298,71.7,n/a,n/a,1980-1990
+Imidazole,300,83.1(0.2),292-309,ME,1980-1990
+Imidazole,301,80.8,288-310,"TE,ME",1980-1990
+Imidazole,298,83.1(0.2),n/a,ME,1980-1990
+Imidazole,298,74.5(0.5),n/a,C,1980-1990
+Imidazole,298,85.3,n/a,n/a,1960-1970
+Naphthalene,285,88.0(2.5),267-303,ME,1990-2000
+Naphthalene,333,71.7,313-353,GS,1990-2000
+Naphthalene,258,73.7(1),243-273,GS,1990-2000
+Naphthalene,344,78.2(1),337-352,GC,1980-1990
+Naphthalene,323,70.9(0.4),n/a,DSC,1980-1990
+Naphthalene,315,73.4,299-331,GS,1980-1990
+Naphthalene,363,69.9,333-393,GS,1980-1990
+Naphthalene,312,72.3(1),293-331,QR,1980-1990
+Naphthalene,303,75.8(1),283-323,GS,1980-1990
+Naphthalene,327,72.8,302-352,GS,1980-1990
+Naphthalene,278,72.8(0.3),271-285,ME,1980-1990
+Naphthalene,313,72.5(0.1),274-353,DM,1980-1990
+Naphthalene,363,76.0(2),328-398,DSC,1980-1990
+Naphthalene,263,72.6(0.6),253-273,TE,1980-1990
+Naphthalene,293,71.3,280-305,GS,1970-1980
+Naphthalene,263,74.8(0.4),253-273,TE,1970-1980
+Naphthalene,263,73.9(0.2),253-273,ME,1970-1980
+Naphthalene,316,74.3(2),303-329,TSGC,1970-1980
+Naphthalene,303,72.5(0.3),263-343,DM,1970-1980
+Naphthalene,280,67.8(3.5),n/a,HSA,1970-1980
+Naphthalene,285,64.0(5),281-290,LE,1970-1980
+Naphthalene,303,72.7,283-323,ME,1970-1980
+Naphthalene,245,72.7(0.3),230-260,KG,1960-1970
+Naphthalene,280,66.3,276-283,V,<1960
+Naphthalene,293,65.8,283-303,Effusion,<1960
+Naphthalene,268,69.2,253-283,n/a,<1960
+Naphthalene,292,72.1,273-311,n/a,<1960
+Naphthalene,286,72.4,279-294,n/a,<1960
+Naphthalene,298,70.4,n/a,CGC-DSC,1990-2000
+Naphthalene,298,72.3(0.4),n/a,DSC,1980-1990
+Naphthalene,298,72.6(0.1),n/a,"TE,ME,DM",1980-1990
+Naphthalene,298,72.4(1),n/a,C,1980-1990
+Naphthalene,298,72.5,n/a,GS,1970-1980
+Naphthalene,298,72.1(0.25),n/a,C,1970-1980
+Naphthalene,298,73.0(0.3),n/a,C,1970-1980
+Naphthalene,298,64.0,n/a,ME,<1960
+Naphthalene,298,66.5(2),n/a,QF,<1960
+Oxalic acid alpha,316,93.4,303-328,n/a,1980-1990
+Oxalic acid alpha,298,93.7(1),n/a,TE,1970-1980
+Oxalic acid beta,318,93.3,310-325,n/a,1980-1990
+Pyrazine,303,56.2,288-317,n/a,1990-2000
+Pyrazole,275,74.3(0.4),268-287,ME,1980-1990
+Pyrazole,265,72.7,253-273,"TE,ME",1980-1990
+Pyrazole,298,74.0(0.4),n/a,n/a,1980-1990
+Pyrazole,298,69.2(0.3),n/a,C,1980-1990
+Triazine,222,58.2,212-229,"TE,ME",1980-1990
+Triazine,298,54.2(0.2),n/a,n/a,1980-1990
+Trioxane,223,57.9,212-231,"TE,ME",1980-1990
+Trioxane,298,55.6,n/a,n/a,1980-1990
+Trioxane,298,56.5,n/a,C,1970-1980
+Trioxane,298,56.2(0.2),n/a,C,1970-1980
+Uracil,425,125.3(0.2),315-435,"QR,ME",2000-2010
+Uracil,405,130.8,399-411,ME,2000-2010
+Uracil,439,127.0(2),394-494,TE,2000-2010
+Uracil,519,130.6(4),452-587,"TE,ME",1980-1990
+Uracil,403,120.5(1),378-428,QR,1980-1990
+Uracil,425,121.7,n/a,MS,1970-1980
+Uracil,523,133.9(8),500-545,HSA,1970-1980
+Uracil,440,126.5(2),n/a,C,1970-1980
+Uracil,426,120.5(5),393-458,LE,1970-1980
+Uracil,298,131.0(5),452-587,"TE,GS",1970-1980
+Urea,370,94.6(2),329-403,ME,2000-2010
+Urea,350,95.1(2),329-403,ME,2000-2010
+Urea,350,94.6(0.5),n/a,C,2000-2010
+Urea,381,90.9,n/a,n/a,1980-1990
+Urea,357,87.7,345-368,n/a,1980-1990
+Urea,351,96.9,338-362,"TE,ME",1980-1990
+Urea,361,95.4,n/a,n/a,1970-1980
+Urea,356,87.9(2),345-368,n/a,1970-1980
+Urea,357,88.2,n/a,n/a,1980-1990
+Urea,298,95.5(0.3),358-402,GS,2000-2010
+Urea,298,98.6,n/a,n/a,1980-1990
+Hexamine,359,77.7,338-378,GS,2000-2010
+Hexamine,313,76.8,298-453,A,1980-1990
+Hexamine,316,78.8,302-328,"TE,ME",1980-1990
+Hexamine,289,74.1,281-298,TE,<1960
+Hexamine,298,80.0,n/a,GS,2000-2010
+Hexamine,298,75.0(3),n/a,V,1970-1980
+Hexamine,298,75.0(3),n/a,n/a,<1960
+Succinic acid,338,128.0(2),318-358,TPD,2000-2010
+Succinic acid,291,119.5,280-302,TPTD,2000-2010
+Succinic acid,368,120.5,356-376,"TE,ME",1980-1990
+Succinic acid,386,118.1(3),372-401,ME,1970-1980
+Succinic acid,298,123.0(3),n/a,n/a,2000-2010
+Succinic acid,298,122.0(3),n/a,n/a,1990-2000
+Succinic acid,298,120.0(4),n/a,n/a,1970-1980
