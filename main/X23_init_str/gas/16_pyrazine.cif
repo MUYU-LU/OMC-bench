@@ -1,0 +1,35 @@
+data_image0
+_chemical_formula_structural       N2C4H4
+_chemical_formula_sum              "N2 C4 H4"
+_cell_length_a       22.0
+_cell_length_b       22.0
+_cell_length_c       22.0
+_cell_angle_alpha    90.0
+_cell_angle_beta     90.0
+_cell_angle_gamma    90.0
+
+_space_group_name_H-M_alt    "P 1"
+_space_group_IT_number       1
+
+loop_
+  _space_group_symop_operation_xyz
+  'x, y, z'
+
+loop_
+  _atom_site_type_symbol
+  _atom_site_label
+  _atom_site_symmetry_multiplicity
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  _atom_site_occupancy
+  N   N1        1.0  0.3213845454545455  0.2693190909090909  0.2212118181818182  1.0000
+  N   N2        1.0  0.1933786363636364  0.26932  0.2212109090909091  1.0000
+  C   C1        1.0  0.2890881818181818  0.22165954545454544  0.2408590909090909  1.0000
+  C   C2        1.0  0.2256727272727273  0.22165909090909092  0.24086227272727273  1.0000
+  C   C3        1.0  0.22567500000000001  0.31697636363636367  0.20154590909090908  1.0000
+  C   C4        1.0  0.2890927272727273  0.3169795454545455  0.20154863636363637  1.0000
+  H   H1        1.0  0.31452227272727273  0.18233000000000002  0.2570713636363636  1.0000
+  H   H2        1.0  0.2002640909090909  0.18232318181818183  0.25708  1.0000
+  H   H3        1.0  0.2002640909090909  0.35631409090909094  0.18532454545454546  1.0000
+  H   H4        1.0  0.3145213636363636  0.3563059090909091  0.18532863636363636  1.0000

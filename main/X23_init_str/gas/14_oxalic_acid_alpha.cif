@@ -1,0 +1,33 @@
+data_image0
+_chemical_formula_structural       C2H2O4
+_chemical_formula_sum              "C2 H2 O4"
+_cell_length_a       20.0
+_cell_length_b       20.0
+_cell_length_c       20.0
+_cell_angle_alpha    90.0
+_cell_angle_beta     90.0
+_cell_angle_gamma    90.0
+
+_space_group_name_H-M_alt    "P 1"
+_space_group_IT_number       1
+
+loop_
+  _space_group_symop_operation_xyz
+  'x, y, z'
+
+loop_
+  _atom_site_type_symbol
+  _atom_site_label
+  _atom_site_symmetry_multiplicity
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  _atom_site_occupancy
+  C   C1        1.0  0.294596  0.291349  0.26697000000000004  1.0000
+  C   C2        1.0  0.25800649999999997  0.33175150000000003  0.321651  1.0000
+  H   H1        1.0  0.24001050000000002  0.22227000000000002  0.298169  1.0000
+  H   H2        1.0  0.312555  0.400859  0.29042300000000004  1.0000
+  O   O1        1.0  0.336901  0.316549  0.231764  1.0000
+  O   O2        1.0  0.215704  0.30658050000000003  0.35686450000000003  1.0000
+  O   O3        1.0  0.274537  0.22785950000000002  0.26348699999999997  1.0000
+  O   O4        1.0  0.2780255  0.395247  0.3250855  1.0000

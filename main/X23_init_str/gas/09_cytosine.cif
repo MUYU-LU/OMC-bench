@@ -1,0 +1,38 @@
+data_image0
+_chemical_formula_structural       C4H5N3O
+_chemical_formula_sum              "C4 H5 N3 O1"
+_cell_length_a       25.0
+_cell_length_b       25.0
+_cell_length_c       22.0
+_cell_angle_alpha    90.0
+_cell_angle_beta     90.0
+_cell_angle_gamma    90.0
+
+_space_group_name_H-M_alt    "P 1"
+_space_group_IT_number       1
+
+loop_
+  _space_group_symop_operation_xyz
+  'x, y, z'
+
+loop_
+  _atom_site_type_symbol
+  _atom_site_label
+  _atom_site_symmetry_multiplicity
+  _atom_site_fract_x
+  _atom_site_fract_y
+  _atom_site_fract_z
+  _atom_site_occupancy
+  C   C1        1.0  0.2110764  0.2887952  0.2548768181818182  1.0000
+  C   C2        1.0  0.28836  0.2499788  0.21450863636363637  1.0000
+  C   C3        1.0  0.3097468  0.3001228  0.19408090909090908  1.0000
+  C   C4        1.0  0.279454  0.3441968  0.2054840909090909  1.0000
+  H   H1        1.0  0.2087016  0.3713284  0.24368545454545457  1.0000
+  H   H2        1.0  0.3022908  0.1700528  0.22249909090909092  1.0000
+  H   H3        1.0  0.35442680000000004  0.20532720000000002  0.1888009090909091  1.0000
+  H   H4        1.0  0.34774  0.3030912  0.17053136363636365  1.0000
+  H   H5        1.0  0.2913656  0.3843492  0.19221863636363637  1.0000
+  N   N1        1.0  0.23201519999999998  0.339088  0.23458363636363638  1.0000
+  N   N2        1.0  0.24208400000000002  0.2448136  0.24313  1.0000
+  N   N3        1.0  0.3161876  0.2041668  0.2034272727272727  1.0000
+  O   O1        1.0  0.1678972  0.2885144  0.28096909090909095  1.0000
