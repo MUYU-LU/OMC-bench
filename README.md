@@ -238,7 +238,7 @@ python batch_optimize.py \
     --output_dir results/task_5/gas \
     --model_name mace_mp \
     --config_json calculator_defs.json \
-    --fmax 0.01 \
+    --fmax 0.001 \
     --max_steps 3000 \
     --gpus 0 1 2 3 4 5 6 7 \
     --n_jobs 16
@@ -250,7 +250,7 @@ python batch_optimize.py \
     --output_dir results/task_5/solid \
     --model_name mace_mp \
     --config_json calculator_defs.json \
-    --fmax 0.01 \
+    --fmax 0.001 \
     --max_steps 3000 \
     --gpus 0 1 2 3 4 5 6 7 \
     --n_jobs 16
@@ -259,7 +259,7 @@ python batch_optimize.py \
 #### 2. 振动能计算
 #气体振动能计算
 ```bash
-python gas_gha_batch.py \ 
+python gas_gha_batch.py \
     --input_dir results/task_5/gas/optimized_xyz \
     --model_name mace_mp \
     --config_json calculator_defs.json
@@ -270,7 +270,9 @@ python gas_gha_batch.py \
 python solid_gha_batch.py \
     --input_dir results/task_5/solid/optimized_xyz \
     --model_name mace_mp \
-    --config_json calculator_defs.json
+    --config_json calculator_defs.json \
+    --gpus 0 1 2 3 \
+    --n_jobs 16
 ```
 
 ## 5. 关键文件格式举例
