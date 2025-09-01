@@ -1,24 +1,24 @@
-Crystal,DMC_lattice_kJmol,DMC_error_kJmol
-"1,4-cyclohexanedione",-88.3,1.0
-Acetic acid,-71.7,0.6
-Adamantane,-61.0,2.3
-Ammonia,-38.2,0.1
-Anthracene,-100.2,0.5+
-Benzene,-49.8,0.2
-CO2,-29.4,0.2
-Cyanamide,-83.6,0.4
-Cytosine,-156.2,1.0
-Ethyl carbamate,-84.2,1.3
-Formamide,-81.0,1.0
-Imidazole,-88.2,0.8
-Naphthalene,-75.5,0.5
-Oxalic acid alpha,-102.6,1.4
-Oxalic acid beta,-102.3,0.6
-Pyrazine,-61.1,1.1
-Pyrazole,-77.3,0.5
-Triazine,-60.5,0.6
-Trioxane,-62.1,1.9
-Uracil,-134.3,0.7
-Urea,-108.5,0.3
-Hexamine,-86.2,0.6
-Succinic acid,-125.2,0.5
+OMC,DMC_lattice_kJmol,DMC_error_kJmol
+cyclohexanedione,-88.3,1
+acetic_acid,-71.7,0.6
+adamantane,-61,2.3
+ammonia,-38.2,0.1
+anthracene,-100.2,0.5+
+benzene,-49.8,0.2
+co2,-29.4,0.2
+cyanamide,-83.6,0.4
+cytosine,-156.2,1
+ethylcarbamate,-84.2,1.3
+formamide,-81,1
+imidazole,-88.2,0.8
+naphthalene,-75.5,0.5
+oxalic_acid_alpha,-102.6,1.4
+oxalic_acid_beta,-102.3,0.6
+pyrazine,-61.1,1.1
+pyrazole,-77.3,0.5
+triazine,-60.5,0.6
+trioxane,-62.1,1.9
+uracil,-134.3,0.7
+urea,-108.5,0.3
+hexamine,-86.2,0.6
+succinic_acid,-125.2,0.5
