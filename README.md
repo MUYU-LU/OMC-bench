@@ -34,11 +34,14 @@ Model configuration is supplied via `calculator_defs.json` (`--model_name`, `--c
 
 ## 2. Quick Start
 
-1. Install dependencies (Python ≥ 3.9; `ase`, `phonopy`, `numpy`, `pandas`, `scipy`, `tqdm`, and the required ML potential package).
-2. Configure `calculator_defs.json` (add model names and model file paths).
-3. Prepare input structures, references, and energy tables.
-4. Choose a script per the “Script–Task–File Map”, check inputs, run.
-5. Inspect outputs or CLI summaries.
+1. Install dependencies as the followings:
+```bash
+
+
+3. Configure `calculator_defs.json` (add model names and model file paths).
+4. Prepare input structures, references, and energy tables.
+5. Choose a script per the “Script–Task–File Map”, check inputs, run.
+6. Inspect outputs or CLI summaries.
 
 Notes:
 - `--n_jobs` controls CPU-level structure batching.
