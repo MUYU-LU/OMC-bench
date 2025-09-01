@@ -238,10 +238,10 @@ python batch_optimize.py \
     --output_dir results/task_5/gas \
     --model_name mace_mp \
     --config_json calculator_defs.json \
-    --fmax 0.001 \
+    --fmax 0.0005 \
     --max_steps 3000 \
     --gpus 0 1 2 3 4 5 6 7 \
-    --n_jobs 16
+    --n_jobs 24
 ```
 #固体结构优化#
 ```bash
@@ -250,10 +250,10 @@ python batch_optimize.py \
     --output_dir results/task_5/solid \
     --model_name mace_mp \
     --config_json calculator_defs.json \
-    --fmax 0.001 \
+    --fmax 0.0005 \
     --max_steps 3000 \
     --gpus 0 1 2 3 4 5 6 7 \
-    --n_jobs 16
+    --n_jobs 24
 ```
 
 #### 2. 振动能计算
@@ -271,9 +271,15 @@ python solid_gha_batch.py \
     --input_dir results/task_5/solid/optimized_xyz \
     --model_name mace_mp \
     --config_json calculator_defs.json \
-    --gpus 0 1 2 3 \
-    --n_jobs 16
+    --gpus 0 1 2 3 4 5 6 7\
+    --n_jobs 24
 ```
+#### 3. 升华焓对比
+```bash
+python compare_sublimation_energys.py \
+    --
+
+
 
 ## 5. 关键文件格式举例
 
