@@ -75,7 +75,7 @@ Notes:
 | 5-2    | Solid optimization (X23/solid)         | `batch_optimize.py`             | `X23_init_str/solid/`                                                | `results/task_5/solid/optimized_xyz/`                                                         |
 | 5-3    | Gas vibrational energy (GHA)           | `gas_gha_batch.py`              | `results/task_5/gas/optimized_xyz/`                                  | `results/task_5/gas/gas_qha/`                                                             |
 | 5-4    | Solid vibrational energy (GHA)         | `solid_gha_batch.py`            | `results/task_5/solid/optimized_xyz/`                                | `results/task_5/solid/solid_qha/`                                                           |
-| 5-5    | Sublimation enthalpy comparison        | `compare_sublimation_energys.py`| `default`                                                            | `results/task_5/sublimation_energys_results.csv`                                                      |
+| 5-5    | Sublimation enthalpy comparison        | `compare_sublimation_energys.py`| `default`                                                            | `results/task_5/sublimation_energies_metrics.csv`                                                      |
 
 All models are specified via `calculator_defs.json`.
 
@@ -303,7 +303,7 @@ python compare_sublimation_energys.py
 ```
 
 **Inputs**: `default`.  
-**Output**: `results/task_5/sublimation_energies_result.csv`.
+**Output**: `results/task_5/sublimation_energies_metrics.csv`.
 
 ---
 
