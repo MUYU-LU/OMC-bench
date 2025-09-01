@@ -73,9 +73,9 @@ Notes:
 | 4-3    | Phonon/Thermo metrics comparison       | `compare_metrics_phonon.py`     | `phonon_benchmark_summary_ref.csv`, `results/task_4/phonon_results/ml_phonon_summary.csv` | `results/task_4/metrics_summary.csv`                                                          |
 | 5-1    | Gas optimization (X23/gas)             | `batch_optimize.py`             | `X23_init_str/gas/`                                                  | `results/task_5/gas/optimized_xyz/`                                                           |
 | 5-2    | Solid optimization (X23/solid)         | `batch_optimize.py`             | `X23_init_str/solid/`                                                | `results/task_5/solid/optimized_xyz/`                                                         |
-| 5-3    | Gas vibrational energy (GHA)           | `gas_gha_batch.py`              | `results/task_5/gas/optimized_xyz/`                                  | `results/task_5/gas/gha_results/`                                                             |
-| 5-4    | Solid vibrational energy (GHA)         | `solid_gha_batch.py`            | `results/task_5/solid/optimized_xyz/`                                | `results/task_5/solid/gha_results/`                                                           |
-| 5-5    | Sublimation enthalpy comparison        | `compare_sublimation_energys.py`| `results/task_5/gas/gha_results/`, `results/task_5/solid/gha_results/`, `X23_ref.csv` or `ref_energy.csv` | `results/task_5/sublimation_summary.csv`                                                      |
+| 5-3    | Gas vibrational energy (GHA)           | `gas_gha_batch.py`              | `results/task_5/gas/optimized_xyz/`                                  | `results/task_5/gas/gas_qha/`                                                             |
+| 5-4    | Solid vibrational energy (GHA)         | `solid_gha_batch.py`            | `results/task_5/solid/optimized_xyz/`                                | `results/task_5/solid/solid_qha/`                                                           |
+| 5-5    | Sublimation enthalpy comparison        | `compare_sublimation_energys.py`| `default`                                                            | `results/task_5/sublimation_energys_results.csv`                                                      |
 
 All models are specified via `calculator_defs.json`.
 
@@ -299,15 +299,11 @@ python solid_gha_batch.py \
 
 **Example**:
 ```bash
-python compare_sublimation_energys.py \
-  --gas_dir   results/task_5/gas/gha_results \
-  --solid_dir results/task_5/solid/gha_results \
-  --ref_csv   X23_ref.csv \
-  --output    results/task_5/sublimation_summary.csv
+python compare_sublimation_energys.py
 ```
 
-**Inputs**: `gas/solid` GHA results, and `X23_ref.csv` (or `ref_energy.csv` with appropriate columns).  
-**Output**: `results/task_5/sublimation_summary.csv`.
+**Inputs**: `default`.  
+**Output**: `results/task_5/sublimation_energies_result.csv`.
 
 ---
 
@@ -317,7 +313,8 @@ python compare_sublimation_energys.py \
 ```json
 {
   "mace_mp":   { "arch": "mace", "path": "/models/mace_mp.pt" },
-  "mace_test": { "arch": "mace", "path": "/path/to/mace_model.pt" }
+  "mace_test": { "arch": "mace", "path": "/path/to/mace_model.pt" },
+  ...
 }
 ```
 
@@ -326,6 +323,7 @@ python compare_sublimation_energys.py \
 name,ref_energy,n_mol,polymorph
 ABC,-237.0,2,ABC
 ABC01,-239.1,2,ABC
+...
 ```
 
 ### 3) `evaluation.xyz` (per-frame labels in the second comment line)
@@ -339,18 +337,20 @@ C 0.0 0.0 0.0
 ### 4) Structure naming
 - Optimized structures: `ABC_opt.extxyz`
 
-### 5) `X23_ref.csv` (two valid styles)
+### 5) `DMC_lattice_energy.csv`
+```
+OMC,DMC_lattice_kJmol,DMC_error_kJmol
+cyclohexanedione,-88.3,1
+acetic_acid,-71.7,0.6
+...
+```
 
-**A. Direct sublimation enthalpy**
+### 6) `sublimation_exp_data_determine.csv`
 ```
-name,n_mol,ref_sublimation(eV_per_mol),T_ref(K)
-URACIL,2,0.947,298
-```
-
-**B. Reference crystal/gas energies**
-```
-name,n_mol,ref_E_crystal(eV_per_cell),ref_E_gas(eV_per_molecule),T_ref(K)
-URACIL,2,-500.123,-249.000,298
+OMC,Sublimation enthalpy,Temperature
+cyclohexanedione,81.1,298
+acetic_acid,67.7,290
+...
 ```
 
 ---
@@ -358,57 +358,61 @@ URACIL,2,-500.123,-249.000,298
 ## 6. FAQ & Troubleshooting
 
 - *Model not found*: ensure `--model_name` matches a key in `calculator_defs.json` and `path` points to the model file.
-- *Unit mismatch*: keep energy/stress/forces in eV, eV/Å³, eV/Å across references and predictions.
+- *Unit mismatch*: keep energy/stress/forces in eV, eV/Å³, eV/Å for the task 1-3, kj/mol for task 4-5.
 - *Parallel settings*: `--n_jobs` sets structure-level parallelism; avoid oversubscription with BLAS by setting `OMP_NUM_THREADS=1` if needed.
 - *GPU selection*: use `--gpus` to list device IDs.
-- *Task 1 labels*: each xyz frame must include `REF_energy`; include `REF_stress`/`REF_forces` if needed.
-- *Stress format*: Voigt order `[xx, yy, zz, yz, xz, xy]`.
-- *Task 2 convergence*: adjust `--fmax` or `--max_steps` if needed.
-- *Task 3 grouping*: ensure `polymorph` present when grouping; normalize by `n_mol` where applicable.
-- *Task 4 imaginary modes*: refine optimization (`--fmax`) before phonons.
-- *Task 5 matching*: gas/solid entries must share the same `name`; specify `n_mol` for per-molecule normalization; record temperature `T(K)`.
-
+- *Optimization convergence*: adjust `--fmax` or `--max_steps` if needed.
 ---
 
 ## 7. Project Structure
 ```
-project_root/
-├── calculator_factory.py
-├── calculator_defs.json
-├── batch_optimize.py
-├── calculate_RMSD_batch.py
-├── evaluate_general_prediction.py
-├── ml_phonon_benchmark.py
-├── compare_metrics_phonon.py
-├── poly_ranking.py
-├── gas_gha_batch.py
-├── solid_gha_batch.py
-├── compare_sublimation_energys.py
-├── ref_energy.csv
-├── X23_ref.csv
-├── evaluation.xyz
-├── Cocrystal_init_str/
-├── Polymorph_init_str/
-├── phonon_init_str/
-├── X23_init_str/
-│   ├── gas/
-│   └── solid/
+main/
+├── calculator_factory.py                 # common: unified model loader
+├── calculator_defs.json                  # common: model configuration (used in all tasks)
+│
+├── evaluate_general_prediction.py        # Task 1: batch energy/force/stress error
+├── batch_optimize.py                     # Task 2, 3, 4, 5: structure optimization
+├── calculate_RMSD_batch.py               # Task 2: RMSD comparison
+├── poly_ranking.py                       # Task 3: polymorph grouping & ranking
+├── ml_phonon_benchmark.py                # Task 4: ML phonon / thermodynamics / DOS
+├── compare_metrics_phonon.py             # Task 4: phonon metrics comparison
+├── gas_gha_batch.py                      # Task 5: gas vibrational energy (QHA/GHA)
+├── solid_gha_batch.py                    # Task 5: solid vibrational energy (QHA/GHA)
+├── compare_sublimation_energys.py        # Task 5: sublimation enthalpy comparison
+│
+├── evaluation.xyz                        # Task 1: xyz structures with reference labels
+├── ref_energy.csv                        # Task 3: reference energies
+├── phonon_benchmark_summary_ref.csv      # Task 4: reference phonon benchmark summary
+├── DMC_lattice_energy.csv                # Task 5: DMC lattice energy
+├── sublimation_exp_data_determine.csv    # Task 5: experimental reference data
+│
+├── Cocrystal_init_str/                   # Task 2: initial co-crystal structures
+├── Polymorph_init_str/                   # Task 3: initial polymorph structures
+├── phonon_init_str/                      # Task 4: initial phonon calculation structures
+├── X23_init_str/                         # Task 5: initial X23 dataset structures
+│   ├── gas/                              # Task 5: gas phase structures
+│   └── solid/                            # Task 5: solid phase structures
+│
 └── results/
-    ├── task_1/
-    ├── task_2/
-    │   └── optimized_xyz/
-    ├── task_3/
-    │   ├── optimized_xyz/
-    │   └── individual_results/
-    ├── task_4/
-    │   ├── optimized_xyz/
-    │   └── phonon_results/
-    └── task_5/
+    ├── task_1/                           # Task 1 outputs (eval_results.csv)
+    ├── task_2/                           # Task 2 outputs
+    │   ├── optimized_xyz/                # Task 2: optimized structures
+    │   └── individual_results/           # Task 2: per-structure details
+    ├── task_3/                           # Task 3 outputs
+    │   ├── optimized_xyz/                # Task 3: optimized polymorphs
+    │   └── individual_results/           # Task 3: per-polymorph details
+    ├── task_4/                           # Task 4 outputs
+    │   ├── optimized_xyz/                # Task 4: optimized phonon structures
+    │   ├── individual_results/           # Task 4: per-material results
+    │   └── phonon_results/               # Task 4: phonon spectra, DOS, thermo
+    └── task_5/                           # Task 5 outputs
         ├── gas/
-        │   ├── optimized_xyz/
-        │   └── gha_results/
-        └── solid/
-            ├── optimized_xyz/
-            └── gha_results/
-└── phonon_benchmark_summary_ref.csv
+        │   ├── optimized_xyz/            # Task 5: gas optimized structures
+        │   └── individual_results/       # Task 5: per-molecule details
+        ├── solid/
+        │   ├── optimized_xyz/            # Task 5: solid optimized structures
+        │   └── individual_results/       # Task 5: per-structure details
+        ├── gas_qha/                      # Task 5: gas vibrational energy results
+        └── solid_qha/                    # Task 5: solid vibrational energy results
+     
 ```
