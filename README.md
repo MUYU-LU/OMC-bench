@@ -36,7 +36,17 @@ Model configuration is supplied via `calculator_defs.json` (`--model_name`, `--c
 
 1. Install dependencies as the followings:
 ```bash
+# 1️⃣. Create and activate a clean conda environment
+conda create -n omatbench python=3.10 -y
+conda activate omatbench
 
+# 2️⃣. Clone the repository
+git clone https://github.com/MUYU-LU/Omatbench.git
+cd Omatbench
+
+# 3️⃣. Install in editable mode (with dependencies from setup.py)
+pip install -e .
+```
 
 3. Configure `calculator_defs.json` (add model names and model file paths).
 4. Prepare input structures, references, and energy tables.
