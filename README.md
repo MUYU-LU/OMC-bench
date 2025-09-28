@@ -92,8 +92,8 @@ All models are specified via `calculator_defs.json`.
 python evaluate_general_prediction.py \
   --xyz_file evaluation.xyz \
   --model_name mace_mp \
-  --config_json ../calculator_defs.json \
-  --output_csv ../results/task_1/eval_results.csv \
+  --config_json calculator_defs.json \
+  --output_csv results/task_1/eval_results.csv \
   --n_jobs 20
 ```
 
@@ -113,9 +113,9 @@ python evaluate_general_prediction.py \
 ```bash
 python batch_optimize.py \
   --input_dir Cocrystal_init_str \
-  --output_dir ../results/task_2 \
+  --output_dir results/task_2 \
   --model_name mace_mp \
-  --config_json ../calculator_defs.json \
+  --config_json calculator_defs.json \
   --fmax 0.01 \
   --max_steps 3000 \
   --gpus 0 1 2 3 4 5 6 7 \
