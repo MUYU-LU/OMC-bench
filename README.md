@@ -93,7 +93,7 @@ python evaluate_general_prediction.py \
   --xyz_file evaluation.xyz \
   --model_name mace_mp \
   --config_json calculator_defs.json \
-  --output_csv results/task_1/eval_results.csv \
+  --output_csv ../results/task_1/eval_results.csv \
   --n_jobs 20
 ```
 
