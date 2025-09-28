@@ -1,11 +1,10 @@
-#!/usr/bin/env python3
 import os
-import argparse
 import json
+import argparse
 import pandas as pd
 from joblib import Parallel, delayed
 
-# 如果你用到 torch 相关的计算器就导入
+# Import torch if you are using torch-based calculators
 try:
     import torch
 except ImportError:
@@ -14,34 +13,33 @@ except ImportError:
 from ase.io import read, write
 from ase.optimize import BFGS
 from calculator_factory import CalculatorFactory
-# 如需使用 FrechetCellFilter，请确保已正确导入
+# If you need to use FrechetCellFilter, make sure it is available/imported correctly
 from ase.filters import FrechetCellFilter
-
 
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Batch optimize CIFs in parallel using joblib with dynamic GPU mapping"
     )
     parser.add_argument('--input_dir', required=True,
-                        help="存放 .cif 文件的目录")
+                        help="Directory containing .cif files")
     parser.add_argument('--output_dir', default='./results',
-                        help="结果输出目录")
+                        help="Directory to write results to")
     parser.add_argument('--model_name', required=True,
-                        help="在 calculator_defs.json 中定义的模型名称")
+                        help="Model name defined in calculator_defs.json")
     parser.add_argument('--config_json', default='calculator_defs.json',
-                        help="calculator_defs.json 的路径")
+                        help="Path to calculator_defs.json")
     parser.add_argument('--fmax', type=float, default=0.01,
-                        help="BFGS 收敛力常数")
+                        help="BFGS convergence force threshold (fmax)")
     parser.add_argument('--max_steps', type=int, default=3000,
-                        help="BFGS 最多迭代步数")
+                        help="Maximum number of BFGS steps")
     parser.add_argument('--ref_energy_csv', default=None,
-                        help="用于能量对比的参考能量 CSV 文件")
+                        help="Reference energy CSV file for energy comparison")
     parser.add_argument('--compare', choices=['none', 'energy'],
-                        default='none', help="是否与参考能量比较")
+                        default='none', help="Whether to compare to reference energies")
     parser.add_argument('--gpus', nargs='+', type=int, required=True,
-                        help="要使用的 GPU 列表，例如 --gpus 0 1 2 3")
+                        help="List of GPUs to use, e.g. --gpus 0 1 2 3")
     parser.add_argument('--n_jobs', type=int, default=None,
-                        help="joblib 的 n_jobs，推荐大于 GPU 数量以获得更高并发")
+                        help="joblib n_jobs; recommend > number of GPUs for higher concurrency")
     return parser.parse_args()
 
 
@@ -52,11 +50,11 @@ def load_ref_energies(csv_path):
 
 def optimize_one(idx, cif_file, args, ref_infos):
     """
-    对单个 CIF 进行优化，动态选择 GPU：
+    Optimize a single CIF, selecting GPU dynamically:
     gpu_id = args.gpus[idx % len(args.gpus)]
     """
     name = os.path.splitext(cif_file)[0]
-    # individual result JSON
+    # individual result JSON directory
     indiv_dir = os.path.join(args.output_dir, 'individual_results')
     os.makedirs(indiv_dir, exist_ok=True)
     json_path = os.path.join(indiv_dir, f"{name}.json")
@@ -64,19 +62,20 @@ def optimize_one(idx, cif_file, args, ref_infos):
         print(f"[SKIP] {name} exists, skipping.")
         return json.load(open(json_path))
 
-    # 确定 GPU
+    # determine GPU
     gpu_list = args.gpus
     gpu_id = gpu_list[idx % len(gpu_list)]
 
-    # 限制 OpenMP 线程
+    # limit OpenMP threads
     os.environ['OMP_NUM_THREADS'] = '1'
-    # 绑定设备
+    # bind device
     if gpu_id is not None:
         os.environ['CUDA_VISIBLE_DEVICES'] = str(gpu_id)
     if torch and torch.cuda.is_available():
+        # inside the process, cuda device 0 corresponds to the visible device
         torch.cuda.set_device(0)
 
-    # 每个任务都 load calculator
+    # load calculator per task
     calc = CalculatorFactory.from_config(args.model_name, args.config_json)
 
     result = {
@@ -94,18 +93,19 @@ def optimize_one(idx, cif_file, args, ref_infos):
     try:
         atoms = read(os.path.join(args.input_dir, cif_file))
         atoms.calc = calc
+        # apply FrechetCellFilter wrapper if present
         sf = FrechetCellFilter(atoms)
         opt = BFGS(sf, logfile=None)
         opt.run(fmax=args.fmax, steps=args.max_steps)
         result['converged'] = True
         result['steps'] = getattr(opt, 'nsteps', None)
 
-        # 写结构
+        # write optimized structure
         xyz_dir = os.path.join(args.output_dir, 'optimized_xyz')
         os.makedirs(xyz_dir, exist_ok=True)
         write(os.path.join(xyz_dir, f"{name}_opt.extxyz"), atoms)
 
-        # 能量
+        # energy
         e = atoms.get_potential_energy()
         result['energy_eV_cell'] = e
         if args.compare == 'energy' and args.ref_energy_csv:
@@ -113,7 +113,7 @@ def optimize_one(idx, cif_file, args, ref_infos):
             if info:
                 n_mol = info['n_mol']
                 ref_e = info['ref_energy']
-                polymorph = info['polymorph']
+                polymorph = info.get('polymorph')
                 ek = e * 96.485 / n_mol
                 result.update({
                     'energy_kjmol': ek,
@@ -125,7 +125,7 @@ def optimize_one(idx, cif_file, args, ref_infos):
     except Exception as ex:
         print(f"[GPU {gpu_id}] {name} failed: {ex}")
 
-    # 写 JSON
+    # write JSON
     with open(json_path, 'w') as jf:
         json.dump(result, jf, indent=2)
     return result
@@ -139,28 +139,28 @@ def main():
 
     cif_files = sorted(f for f in os.listdir(args.input_dir) if f.endswith('.cif'))
     if not cif_files:
-        print('输入目录中没有 .cif 文件，退出。')
+        print('No .cif files found in input directory; exiting.')
         return
 
     ref_infos = {}
     if args.compare == 'energy' and args.ref_energy_csv:
         ref_infos = load_ref_energies(args.ref_energy_csv)
 
-    # 任务列表，带全局 idx
+    # task list with global index
     tasks = list(enumerate(cif_files))
     n_jobs = args.n_jobs or len(tasks)
 
-    # 并行执行
+    # execute in parallel
     results = Parallel(n_jobs=n_jobs)(
         delayed(optimize_one)(idx, cif, args, ref_infos)
         for idx, cif in tasks
     )
 
-    # 汇总
+    # aggregate
     df = pd.DataFrame(results)
     df.to_csv(os.path.join(args.output_dir, 'results.csv'), index=False)
 
-    # 按 polymorph 汇总 JSON
+    # summarize by polymorph into JSON
     if args.compare == 'energy' and args.ref_energy_csv:
         summary = {}
         for r in results:
