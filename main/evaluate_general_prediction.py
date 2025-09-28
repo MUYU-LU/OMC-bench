@@ -1,14 +1,14 @@
-import argparse
-import pandas as pd
-import numpy as np
 import os
+import argparse
+import numpy as np
+import pandas as pd
+from tqdm import tqdm
 from ase.io import read
 from calculator_factory import CalculatorFactory
-from tqdm import tqdm
 from joblib import Parallel, delayed
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Batch predict and evaluate energy, force, stress from multi-frame xyz")
+    parser = argparse.ArgumentParser(description="Batch predict and evaluate energy (No alignment), force, stress from multi-frame xyz")
     parser.add_argument('--xyz_file', required=True, help='Multi-frame xyz file')
     parser.add_argument('--model_name', required=True)
     parser.add_argument('--config_json', default='calculator_defs.json')
@@ -40,7 +40,7 @@ def evaluate_frame(atoms, calc, idx):
         ref_forces = atoms.arrays["REF_forces"] if "REF_forces" in atoms.arrays else None
 
         energy_err = np.abs((pred_energy - ref_energy) / n_atoms)
-        stress_err = np.abs((pred_stress - ref_stress) / n_atoms)
+        stress_err = np.abs((pred_stress - ref_stress)) * 160.21766208
 
         if ref_forces is not None:
             force_err = pred_forces - ref_forces
@@ -78,7 +78,7 @@ def main():
     frames = read(args.xyz_file, index=":")
     print(f"Total frames: {len(frames)}")
 
-    # 用多进程并行计算
+    # Parallelize per-frame evaluation across multiple workers
     per_frame_results = Parallel(n_jobs=args.n_jobs)(
         delayed(evaluate_frame)(atoms, calc, idx)
         for idx, atoms in enumerate(tqdm(frames))
@@ -88,9 +88,9 @@ def main():
     df = pd.DataFrame(per_frame_results)
     df.to_csv(args.output_csv, index=False)
     print("--------")
-    print("Mean absolute error (per atom):")
-    print("Energy MAE: %.5f eV/atom" % np.nanmean(np.abs(df["energy_err_per_atom"])))
-    print("Stress MAE: %.5f eV/Å³/atom" % np.nanmean(df["stress_mae_per_atom"]))
+    print("Mean absolute error:")
+    print("Energy (No alignment) MAE: %.5f eV/atom" % np.nanmean(np.abs(df["energy_err_per_atom"])))
+    print("Stress MAE: %.5f GPa" % np.nanmean(df["stress_mae_per_atom"]))
     print("Force MAE: %.5f eV/Å" % np.nanmean(df["force_mae"]))
     print("--------")
     print("Result csv saved:", args.output_csv)
