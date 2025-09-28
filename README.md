@@ -92,7 +92,7 @@ All models are specified via `calculator_defs.json`.
 python evaluate_general_prediction.py \
   --xyz_file evaluation.xyz \
   --model_name mace_mp \
-  --config_json calculator_defs.json \
+  --config_json ../calculator_defs.json \
   --output_csv ../results/task_1/eval_results.csv \
   --n_jobs 20
 ```
