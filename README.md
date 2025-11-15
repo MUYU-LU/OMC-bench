@@ -1,4 +1,4 @@
-# OBenchmark Cookbook | User Manual for Organic Molecular Crystal MLIP Benchmark Platform
+# Cookbook MLIP Benchmark Platform of Organic Molecular Crystal 
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## 1. Overview
 
-This platform automates benchmarking of machine-learning interatomic potentials(MLIP) for organic molecular crystals. It supports single-GPU or multi-GPU parallel runs.
+This platform automates benchmarking of machine-learning interatomic potentials (MLIPs) for organic molecular crystals. It supports single-GPU or multi-GPU parallel runs.
 
 Main capabilities:
 
