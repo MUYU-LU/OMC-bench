@@ -89,8 +89,8 @@ All models are specified via `calculator_defs.json`.
 
 **Example**:
 ```bash
-python evaluate_general_prediction.py \
-  --xyz_file evaluation.xyz \
+python Scripts/Task_1.py \
+  --xyz_file Structure_files/Task_1.xyz \
   --model_name mace_mp \
   --config_json calculator_defs.json \
   --output_csv results/task_1/eval_results.csv \
