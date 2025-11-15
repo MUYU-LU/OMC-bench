@@ -1,3 +1,6 @@
+"""This script is for task 1 to evaluate force and stress errors on large systems of Organic molecular crystals. 
+   The single-point energy is provided when compared in the same level"""
+
 import os
 import argparse
 import numpy as np
@@ -39,8 +42,8 @@ def evaluate_frame(atoms, calc, idx):
             ref_stress = stress9_to_voigt6(ref_stress)
         ref_forces = atoms.arrays["REF_forces"] if "REF_forces" in atoms.arrays else None
 
-        energy_err = np.abs((pred_energy - ref_energy) / n_atoms)
-        stress_err = np.abs((pred_stress - ref_stress)) * 160.21766208
+        energy_err = np.abs((pred_energy - ref_energy) / n_atoms) # 
+        stress_err = np.abs((pred_stress - ref_stress)) * 160.21766208 # GPa
 
         if ref_forces is not None:
             force_err = pred_forces - ref_forces
