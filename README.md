@@ -1,4 +1,4 @@
-# Cookbook MLIP Benchmark Platform of Organic Molecular Crystal 
+# Cookbook of OMC-bench
 
 ---
 
