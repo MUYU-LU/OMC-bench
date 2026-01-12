@@ -89,12 +89,12 @@ All models are specified via `calculator_defs.json`.
 
 **Example**:
 ```bash
-python Scripts/Task_1.py \
-  --xyz_file Structure_files/Task_1.xyz \
+python Task_1.py \
+  --xyz_file evaluation.xyz \
   --model_name mace_mp \
-  --config_json calculator_defs.json \
+  --config_json Calculator_defs.json \
   --output_csv results/task_1/eval_results.csv \
-  --n_jobs 20
+  --n_jobs 5
 ```
 
 **Input**: each frame of `evaluation.xyz` stores `REF_energy`, `REF_stress`, `REF_forces` in the second comment line.
@@ -111,15 +111,15 @@ python Scripts/Task_1.py \
 
 **Example**:
 ```bash
-python batch_optimize.py \
+python Batch_optimize.py \
   --input_dir Cocrystal_init_str \
   --output_dir results/task_2 \
-  --model_name mace_mp \
-  --config_json calculator_defs.json \
+  --model_name lmy \
+  --config_json Calculator_defs.json \
   --fmax 0.01 \
   --max_steps 3000 \
-  --gpus 0 1 2 3 4 5 6 7 \
-  --n_jobs 16
+  --gpus 1 2 3 4 5 6 7 \
+  --n_jobs 21
 ```
 
 **Input**: `Cocrystal_init_str/*.cif`  
@@ -149,15 +149,15 @@ python calculate_RMSD_batch.py \
 
 **Example**:
 ```bash
-python batch_optimize.py \
+python Batch_optimize.py \
   --input_dir Polymorph_init_str \
   --output_dir results/task_3 \
-  --model_name mace_mp \
-  --config_json calculator_defs.json \
+  --model_name lmy \
+  --config_json Calculator_defs.json \
   --compare energy \
   --ref_energy_csv ref_energy.csv \
-  --gpus 4 5 6 7 \
-  --n_jobs 16
+  --gpus 0 1 2 3 4 \
+  --n_jobs 15
 ```
 
 **Input**: `Polymorph_init_str/*.cif`  
@@ -188,15 +188,15 @@ python poly_ranking.py \
 
 **Example**:
 ```bash
-python batch_optimize.py \
+python Batch_optimize.py \
   --input_dir phonon_init_str \
   --output_dir results/task_4 \
-  --model_name mace_mp \
-  --config_json calculator_defs.json \
+  --model_name lmy \
+  --config_json Calculator_defs.json \
   --fmax 0.001 \
   --max_steps 3000 \
-  --gpus 0 1 2 3 4 5 6 7 \
-  --n_jobs 16
+  --gpus 4 5 6 7 \
+  --n_jobs 12
 ```
 
 **Input**: `phonon_init_str/`  
@@ -211,9 +211,9 @@ python batch_optimize.py \
 python ml_phonon_benchmark.py \
   --input_dir results/task_4/optimized_xyz \
   --outdir results/task_4/phonon_results \
-  --model_name mace_mp \
-  --config_json calculator_defs.json \
-  --n_jobs 12
+  --model_name lmy \
+  --config_json Calculator_defs.json \
+  --n_jobs 3
 ```
 
 **Outputs**: per-material `ml.yaml` and `json` files, and `results/task_4/phonon_results/ml_phonon_summary.csv`
