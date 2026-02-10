@@ -97,7 +97,7 @@ python Tasks_234_optimize.py \
     --n_jobs 16
 ```
 
-#### 2. Task_2_init_str
+#### 2. Phonon/Thermo/DOS Calculation
 
 **Script**: `Task_2_2.py`
 
