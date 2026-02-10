@@ -1,418 +1,325 @@
-# Cookbook of OMC-bench
+# OBenchmark Cookbook | Organic Molecular Crystal ML Potential Benchmarking Platform User Manual
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#1-overview)
+1. [Project Introduction](#1-project-introduction)
 2. [Quick Start](#2-quick-start)
-3. [Script–Task–File Map](#3-script–task–file-map)
-4. [Detailed Tasks (commands and parameter notes)](#4-detailed-tasks-commands-and-parameter-notes)
+3. [Script-Task-File Mapping](#3-script-task-file-mapping)
+4. [Detailed Task Instructions](#4-detailed-task-instructions)
 5. [Key File Formats](#5-key-file-formats)
 6. [FAQ & Troubleshooting](#6-faq--troubleshooting)
 7. [Project Structure](#7-project-structure)
 
 ---
 
-## 1. Overview
+## 1. Project Introduction
 
-This platform automates benchmarking of machine-learning interatomic potentials (MLIPs) for organic molecular crystals. It supports single-GPU or multi-GPU parallel runs.
+This platform is designed for the automated benchmarking of machine learning potential (MLP) models for organic molecular crystals, supporting both multi-GPU and single-GPU parallelism:
 
-Main capabilities:
+- Batch evaluation of energy/force/stress errors on structures.
+- Structure optimization and batch RMSD comparison.
+- Polymorph energy normalization and group ranking.
+- ML Phonon, Thermodynamics, and DOS calculations and benchmarking.
 
-- Batch evaluation of energy/forces/stress errors.
-- Batch structure optimization and RMSD comparison.
-- Polymorph normalization and grouped ranking.
-- ML phonons, thermodynamics, and DOS calculations with reference comparison.
-- Sublimation enthalpy evaluation.
-
-All scripts accept command-line arguments.
-
-Model configuration is supplied via `calculator_defs.json` (`--model_name`, `--config_json`).
+All scripts support command-line arguments.
 
 ---
 
 ## 2. Quick Start
 
-1. Install dependencies as the followings:
-```bash
-# 1️⃣. Create and activate a clean conda environment
-conda create -n omatbench python=3.10 -y
-conda activate omatbench
+1. **Install Dependencies** (Python>=3.9, ase, phonopy, numpy, pandas, scipy, tqdm, and the required ML potential packages).
+2. **Configure** `calculator_defs.json` (add the model name and model path).
+3. **Prepare Data**, including input structures, reference structures, and energy tables.
+4. **Select Script** according to the "Script-Task-File Mapping" table, check inputs, and run the task.
+5. **Check Results** in the output files or command-line output.
 
-# 2️⃣. Clone the repository
-git clone https://github.com/MUYU-LU/Omatbench.git
-cd Omatbench
-
-# 3️⃣. Install in editable mode (with dependencies from setup.py)
-pip install -e .
-```
-
-2. Configure `calculator_defs.json` (add model names and model file paths).
-3. Prepare input structures, references, and energy tables.
-4. Choose a script per the “Script–Task–File Map”, check inputs, run.
-5. Inspect outputs or CLI summaries.
-
-Notes:
-- `--n_jobs` controls CPU-level structure batching.
-- `--gpus` selects GPU device IDs (e.g., `--gpus 0 1 2`).
+> **Note:** It is recommended to read this manual thoroughly to avoid errors caused by incorrect input/output file formats.
 
 ---
 
-## 3. Script–Task–File Map
+## 3. Script-Task-File Mapping
 
-| Task ID | Description                            | Script                          | Main Inputs                                                          | Main Outputs                                                                                  |
-|:------:|----------------------------------------|---------------------------------|----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
-| 1      | Batch F/σ error on xyz               | `Scripts/Task_1.py`| `Structure_files/Task_1.xyz`                                                     | `results/task_1/eval_results.csv`                                                             |
-| 2-1    | Batch structure optimization           | `batch_optimize.py`             | `Cocrystal_init_str/`                                                | `results/task_2/optimized_xyz/`                                                               |
-| 2-2    | RMSD comparison                        | `calculate_RMSD_batch.py`       | `results/task_2/optimized_xyz/`, `ref_cif/`                          | `results/task_2/rmsd_results.csv`                                                             |
-| 3-1    | Polymorph optimization                 | `batch_optimize.py`             | `Polymorph_init_str/`                                                | `results/task_3/optimized_xyz/`, `results/task_3/individual_results/`, `results/task_3/results.csv` |
-| 3-2    | Polymorph grouped ranking              | `poly_ranking.py`               | `results/task_3/individual_results/`, `ref_energy.csv`               | `results/task_3/summary_by_polymorph.json`                                                    |
-| 4-1    | Phonon structures optimization         | `batch_optimize.py`             | `phonon_init_str/`                                                   | `results/task_4/optimized_xyz/`                                                               |
-| 4-2    | ML Phonon/Thermo/DOS                   | `ml_phonon_benchmark.py`        | `results/task_4/optimized_xyz/`                                      | `results/task_4/phonon_results/` (per-material `ml.yaml`/`json`, `ml_phonon_summary.csv`)     |
-| 4-3    | Phonon/Thermo metrics comparison       | `compare_metrics_phonon.py`     | `phonon_benchmark_summary_ref.csv`, `results/task_4/phonon_results/ml_phonon_summary.csv` | `results/task_4/metrics_summary.csv`                                                          |
-| 5-1    | Gas optimization (X23/gas)             | `batch_optimize.py`             | `X23_init_str/gas/`                                                  | `results/task_5/gas/optimized_xyz/`                                                           |
-| 5-2    | Solid optimization (X23/solid)         | `batch_optimize.py`             | `X23_init_str/solid/`                                                | `results/task_5/solid/optimized_xyz/`                                                         |
-| 5-3    | Gas vibrational energy (GHA)           | `gas_gha_batch.py`              | `results/task_5/gas/optimized_xyz/`                                  | `results/task_5/gas/gas_qha/`                                                             |
-| 5-4    | Solid vibrational energy (GHA)         | `solid_gha_batch.py`            | `results/task_5/solid/optimized_xyz/`                                | `results/task_5/solid/solid_qha/`                                                           |
-| 5-5    | Sublimation enthalpy comparison        | `compare_sublimation_energys.py`| `default`                                                            | `results/task_5/sublimation_energies_metrics.csv`                                                      |
+| Task ID | Task Description | Script File | Main Input File/Directory | Main Output File/Directory |
+|---|---|---|---|---|
+| 1 | Batch xyz Energy/Force/Stress Eval | `evaluate_general_prediction.py` | `evaluation.xyz` | `results/task_1/eval_results.csv` |
+| 2-1 | Batch Structure Optimization | `batch_optimize.py` | `Cocrystal_init_str/` | `results/task_2/optimized_xyz/` |
+| 2-2 | Optimized Structure RMSD Comparison | `calculate_RMSD_batch.py` | `results/task_2/optimized_xyz/`, `ref_cif/` | `results/task_2/rmsd_results.csv` |
+| 3-1 | Polymorph Structure Optimization | `batch_optimize.py` | `Polymorph_init_str` | `results/task_3/optimized_xyz/`, `results/task_3/individual_results` |
+| 3-2 | Polymorph Group Ranking | `poly_ranking.py` | `results/task_3/individual_results/`, `ref_energy.csv` | `results/task_3/summary_by_polymorph.json` |
+| 4-1 | Phonon Structure Optimization | `batch_optimize.py` | `phonon_init_str/` | `results/task_4/optimized_xyz/` |
+| 4-2 | ML Phonon/Thermo/DOS Calculation | `ml_phonon_benchmark.py` | `results/task_4/optimized_xyz/` | `results/task_4/phonon_results` |
+| 4-3 | Phonon/Thermo Metrics Comparison | `compare_metrics_phonon.py` | `phonon_benchmark_summary_ref.csv`, `results/task_4/phonon_results/ml_phonon_summary.csv` | `results/task_4/metrics_summary.csv` |
 
-All models are specified via `calculator_defs.json`.
+> **Note:** All model configurations must be specified via `calculator_defs.json`.
 
 ---
 
-## 4. Detailed Tasks (commands and parameter notes)
+## 4. Detailed Task Instructions
 
-### Task 1 — Batch energy/forces/stress error
+### [Task 1] Batch Energy/Force/Stress Error Evaluation
+
+**Purpose**: Perform batch error statistics for energy/force/stress on a multi-frame `evaluation.xyz` file.
 
 **Script**: `evaluate_general_prediction.py`
 
-**Example**:
+**Example Command**:
+
 ```bash
-python Task_1.py \
-  --xyz_file evaluation.xyz \
-  --model_name mace_mp \
-  --config_json Calculator_defs.json \
-  --output_csv results/task_1/eval_results.csv \
-  --n_jobs 5
+python evaluate_general_prediction.py \
+    --xyz_file evaluation.xyz \
+    --model_name mace_mp \
+    --config_json calculator_defs.json \
+    --output_csv results/task_1/eval_results.csv \
+    --n_jobs 20
 ```
 
-**Input**: each frame of `evaluation.xyz` stores `REF_energy`, `REF_stress`, `REF_forces` in the second comment line.
+**Input Requirements**:
 
-**Output**: `results/task_1/eval_results.csv` with per-frame errors and overall MAE/RMSE on CLI.
+`evaluation.xyz`: Each frame must contain `REF_energy`, `REF_stress`, and `REF_forces` in the second line (comment line).
+
+**Output Content**:
+
+`results/task_1/eval_results.csv` — Error results table, containing per-frame errors and total MAE/RMSE printed to the command line.
 
 ---
 
-### Task 2 — Optimization and RMSD
+### [Task 2] Structure Optimization & RMSD Benchmarking
 
-#### 2-1 Optimization
+#### 1. Structure Optimization
 
 **Script**: `batch_optimize.py`
 
-**Example**:
+**Example Command**:
+
 ```bash
-python Batch_optimize.py \
-  --input_dir Cocrystal_init_str \
-  --output_dir results/task_2 \
-  --model_name lmy \
-  --config_json Calculator_defs.json \
-  --fmax 0.01 \
-  --max_steps 3000 \
-  --gpus 1 2 3 4 5 6 7 \
-  --n_jobs 21
+python batch_optimize.py \
+    --input_dir Cocrystal_init_str \
+    --output_dir results/task_2 \
+    --model_name mace_mp \
+    --config_json calculator_defs.json \
+    --fmax 0.01 \
+    --max_steps 3000 \
+    --gpus 0 1 2 3 4 5 6 7 \
+    --n_jobs 16
 ```
 
-**Input**: `Cocrystal_init_str/*.cif`  
-**Output**: `results/task_2/optimized_xyz/*.xyz`
+**Input**: `.cif` structures in `Cocrystal_init_str/`.
 
-#### 2-2 RMSD
+**Output**: Optimized `.xyz` files in `results/task_2/optimized_xyz/`.
+
+#### 2. Batch RMSD Comparison
 
 **Script**: `calculate_RMSD_batch.py`
 
-**Example**:
+**Example Command**:
+
 ```bash
 python calculate_RMSD_batch.py \
-  --input_dir results/task_2/optimized_xyz \
-  --ref_dir ref_cif \
-  --output results/task_2/rmsd_results.csv
+    --input_dir results/task_2/optimized_xyz \
+    --ref_dir ref_cif \
+    --output results/task_2/rmsd_results.csv
 ```
 
-**Output**: `results/task_2/rmsd_results.csv`
+**Output**: `results/task_2/rmsd_results.csv` — RMSD values between optimized structures and reference structures.
 
 ---
 
-### Task 3 — Polymorph ranking
+### [Task 3] Polymorph Energy Ranking & Grouping
 
-#### 3-1 Optimization
+#### 1. Structure Optimization
 
 **Script**: `batch_optimize.py`
 
-**Example**:
+**Example Command**:
+
 ```bash
-python Batch_optimize.py \
-  --input_dir Polymorph_init_str \
-  --output_dir results/task_3 \
-  --model_name lmy \
-  --config_json Calculator_defs.json \
-  --compare energy \
-  --ref_energy_csv ref_energy.csv \
-  --gpus 0 1 2 3 4 \
-  --n_jobs 15
+python batch_optimize.py \
+    --input_dir Polymorph_init_str \
+    --output_dir results/task_3 \
+    --model_name mace_mp \
+    --config_json calculator_defs.json \
+    --compare energy \
+    --ref_energy_csv ref_energy.csv \
+    --gpus 4 5 6 7 \
+    --n_jobs 16
 ```
 
-**Input**: `Polymorph_init_str/*.cif`  
-**Outputs**: `results/task_3/optimized_xyz/`, `results/task_3/results.csv`
+**Input**: `Polymorph_init_str/` (.cif).
 
-#### 3-2 Grouped ranking
+**Output**: `results/task_3/optimized_xyz/`, `results/task_3/results.csv`.
+
+#### 2. Polymorph Group Ranking
 
 **Script**: `poly_ranking.py`
 
-**Example**:
+**Example Command**:
+
 ```bash
 python poly_ranking.py \
-  --input_dir results/task_3/individual_results/ \
-  --output results/task_3/summary_by_polymorph.json \
-  --ref_csv ref_energy.csv
+    --input_dir results/task_3/individual_results/ \
+    --output results/task_3/summary_by_polymorph.json \
+    --ref_csv ref_energy.csv
 ```
 
-**Inputs**: `results/task_3/individual_results/`, `ref_energy.csv`  
-**Output**: `results/task_3/summary_by_polymorph.json`
+**Input**: `results/task_3/individual_results`, `ref_energy.csv`.
+
+**Output**: `results/task_3/summary_by_polymorph.json`.
 
 ---
 
-### Task 4 — ML Phonon/Thermo/DOS and comparison
+### [Task 4] ML Phonon/Thermodynamics/DOS Benchmarking
 
-#### 4-1 Optimization
+#### 1. Structure Optimization
 
 **Script**: `batch_optimize.py`
 
-**Example**:
+**Example Command**:
+
 ```bash
-python Batch_optimize.py \
-  --input_dir phonon_init_str \
-  --output_dir results/task_4 \
-  --model_name lmy \
-  --config_json Calculator_defs.json \
-  --fmax 0.001 \
-  --max_steps 3000 \
-  --gpus 4 5 6 7 \
-  --n_jobs 12
+python batch_optimize.py \
+    --input_dir phonon_init_str \
+    --output_dir results/task_4 \
+    --model_name mace_mp \
+    --config_json calculator_defs.json \
+    --fmax 0.001 \
+    --max_steps 3000 \
+    --gpus 0 1 2 3 4 5 6 7 \
+    --n_jobs 16
 ```
 
-**Input**: `phonon_init_str/`  
-**Output**: `results/task_4/optimized_xyz/`
+**Input**: `phonon_init_str/`.
 
-#### 4-2 ML Phonon/Thermo/DOS
+**Output**: `results/task_4/optimized_xyz/`.
+
+#### 2. ML Phonon/Thermodynamics/DOS Batch Calculation
 
 **Script**: `ml_phonon_benchmark.py`
 
-**Example**:
+**Example Command**:
+
 ```bash
 python ml_phonon_benchmark.py \
-  --input_dir results/task_4/optimized_xyz \
-  --outdir results/task_4/phonon_results \
-  --model_name lmy \
-  --config_json Calculator_defs.json \
-  --n_jobs 3
+    --input_dir results/task_4/optimized_xyz \
+    --outdir results/task_4/phonon_results \
+    --model_name mace_mp \
+    --config_json calculator_defs.json \
+    --n_jobs 12
 ```
 
-**Outputs**: per-material `ml.yaml` and `json` files, and `results/task_4/phonon_results/ml_phonon_summary.csv`
+**Output**: `ml.yaml` and `json` files for each material under `results/task_4/phonon_results/`, and `results/task_4/phonon_results/ml_phonon_summary.csv`.
 
-#### 4-3 Metrics comparison
+#### 3. Phonon/Thermodynamics Metrics Comparison
 
 **Script**: `compare_metrics_phonon.py`
 
-**Example**:
+**Example Command**:
+
 ```bash
 python compare_metrics_phonon.py phonon_benchmark_summary_ref.csv results/task_4/phonon_results/ml_phonon_summary.csv
 ```
 
-**Output**: `results/task_4/phonon_results/metrics_summary.csv`
+**Output**: `results/task_4/phonon_results/metrics_summary.csv`.
 
 ---
 
-### Task 5 — Sublimation enthalpy
+### [Task 5] Sublimation Enthalpy Calculation Benchmarking
 
-#### 5-1 Gas optimization
-
-**Script**: `batch_optimize.py`
-
-**Example**:
-```bash
-python batch_optimize.py \
-  --input_dir X23_init_str/gas \
-  --output_dir results/task_5/gas \
-  --model_name mace_mp \
-  --config_json calculator_defs.json \
-  --fmax 0.0005 \
-  --max_steps 3000 \
-  --gpus 0 1 2 3 4 5 6 7 \
-  --n_jobs 24
-```
-
-#### 5-2 Solid optimization
+#### 1. Structure Optimization
 
 **Script**: `batch_optimize.py`
 
-**Example**:
+**Example Commands**:
+
+**# Gas Phase Structure Optimization #**
 ```bash
 python batch_optimize.py \
-  --input_dir X23_init_str/solid \
-  --output_dir results/task_5/solid \
-  --model_name mace_mp \
-  --config_json calculator_defs.json \
-  --fmax 0.0005 \
-  --max_steps 3000 \
-  --gpus 0 1 2 3 4 5 6 7 \
-  --n_jobs 24
+    --input_dir X23_init_str/gas \
+    --output_dir results/task_5/gas \
+    --model_name mace_mp \
+    --config_json calculator_defs.json \
+    --fmax 0.01 \
+    --max_steps 3000 \
+    --gpus 0 1 2 3 4 5 6 7 \
+    --n_jobs 16
 ```
 
-#### 5-3 Gas vibrational energy (GHA)
-
-**Script**: `gas_gha_batch.py`
-
-**Example**:
+**# Solid Phase Structure Optimization #**
 ```bash
-python gas_gha_batch.py \
-  --input_dir results/task_5/gas/optimized_xyz \
-  --model_name mace_mp \
-  --config_json calculator_defs.json
+python batch_optimize.py \
+    --input_dir X23_init_str/solid \
+    --output_dir results/task_5/solid \
+    --model_name mace_mp \
+    --config_json calculator_defs.json \
+    --fmax 0.01 \
+    --max_steps 3000 \
+    --gpus 0 1 2 3 4 5 6 7 \
+    --n_jobs 16
 ```
 
-#### 5-4 Solid vibrational energy (GHA)
+#### 2. Vibrational Energy Calculation
 
-**Script**: `solid_gha_batch.py`
-
-**Example**:
-```bash
-python solid_gha_batch.py \
-  --input_dir results/task_5/solid/optimized_xyz \
-  --model_name mace_mp \
-  --config_json calculator_defs.json \
-  --gpus 0 1 2 3 4 5 6 7 \
-  --n_jobs 24
-```
-
-#### 5-5 Sublimation enthalpy comparison
-
-**Script**: `compare_sublimation_energys.py`
-
-**Example**:
-```bash
-python compare_sublimation_energys.py
-```
-
-**Inputs**: `default`.  
-**Output**: `results/task_5/sublimation_energies_metrics.csv`.
-
----
 
 ## 5. Key File Formats
 
 ### 1) `calculator_defs.json`
+
 ```json
 {
-  "mace_mp":   { "arch": "mace", "path": "/models/mace_mp.pt" },
-  "mace_test": { "arch": "mace", "path": "/path/to/mace_model.pt" },
-  ...
+  "mace_test": {"arch": "mace", "path": "/path/to/mace_model.pt"}
 }
 ```
 
+---
+
 ### 2) `ref_energy.csv`
+
 ```
 name,ref_energy,n_mol,polymorph
 ABC,-237.0,2,ABC
 ABC01,-239.1,2,ABC
-...
 ```
 
-### 3) `evaluation.xyz` (per-frame labels in the second comment line)
-```xyz
-10
-REF_energy=-123.456; REF_stress=[0.1,0.2,0.3,0.0,0.0,0.0]; REF_forces=[[0.01,0.02,0.03], ...]
-C 0.0 0.0 0.0
-...
-```
+---
 
-### 4) Structure naming
-- Optimized structures: `ABC_opt.extxyz`
+### 3) xyz/cif Structure Naming Convention
 
-### 5) `DMC_lattice_energy.csv`
-```
-OMC,DMC_lattice_kJmol,DMC_error_kJmol
-cyclohexanedione,-88.3,1
-acetic_acid,-71.7,0.6
-...
-```
-
-### 6) `sublimation_exp_data_determine.csv`
-```
-OMC,Sublimation enthalpy,Temperature
-cyclohexanedione,81.1,298
-acetic_acid,67.7,290
-...
-```
+- Optimized structure: `ABC_opt.extxyz`
 
 ---
 
 ## 6. FAQ & Troubleshooting
 
-- *Model not found*: ensure `--model_name` matches a key in `calculator_defs.json` and `path` points to the model file.
-- *Unit mismatch*: keep energy/stress/forces in eV, eV/Å³, eV/Å for the task 1-3, kj/mol for task 4-5.
-- *Parallel settings*: `--n_jobs` sets structure-level parallelism; avoid oversubscription with BLAS by setting `OMP_NUM_THREADS=1` if needed.
-- *GPU selection*: use `--gpus` to list device IDs.
-- *Optimization convergence*: adjust `--fmax` or `--max_steps` if needed.
+- **Adding/Switching Models**: Edit `calculator_defs.json` and configure the model name and path.
+- **File Format Mismatch/Missing Fields**: Please refer to "Key File Formats" to check your input format and fields.
+- **Task Execution**: Tasks can be run independently or sequentially; if some structures fail or are missing, the scripts will automatically skip them and output a warning/hint.
+
 ---
 
 ## 7. Project Structure
+
 ```
-main/
-├── calculator_factory.py                 # common: unified model loader
-├── calculator_defs.json                  # common: model configuration (used in all tasks)
-│
-├── evaluate_general_prediction.py        # Task 1: batch energy/force/stress error
-├── batch_optimize.py                     # Task 2, 3, 4, 5: structure optimization
-├── calculate_RMSD_batch.py               # Task 2: RMSD comparison
-├── poly_ranking.py                       # Task 3: polymorph grouping & ranking
-├── ml_phonon_benchmark.py                # Task 4: ML phonon / thermodynamics / DOS
-├── compare_metrics_phonon.py             # Task 4: phonon metrics comparison
-├── gas_gha_batch.py                      # Task 5: gas vibrational energy (QHA/GHA)
-├── solid_gha_batch.py                    # Task 5: solid vibrational energy (QHA/GHA)
-├── compare_sublimation_energys.py        # Task 5: sublimation enthalpy comparison
-│
-├── evaluation.xyz                        # Task 1: xyz structures with reference labels
-├── ref_energy.csv                        # Task 3: reference energies
-├── phonon_benchmark_summary_ref.csv      # Task 4: reference phonon benchmark summary
-├── DMC_lattice_energy.csv                # Task 5: DMC lattice energy
-├── sublimation_exp_data_determine.csv    # Task 5: experimental reference data
-│
-├── Cocrystal_init_str/                   # Task 2: initial co-crystal structures
-├── Polymorph_init_str/                   # Task 3: initial polymorph structures
-├── phonon_init_str/                      # Task 4: initial phonon calculation structures
-├── X23_init_str/                         # Task 5: initial X23 dataset structures
-│   ├── gas/                              # Task 5: gas phase structures
-│   └── solid/                            # Task 5: solid phase structures
-│
+project_root/
+├── calculator_factory.py           # Unified model loading interface
+├── calculator_defs.json            # Potential model configuration
+├── batch_optimize.py               # Structure optimization & energy
+├── calculate_RMSD_batch.py         # Batch RMSD benchmarking
+├── evaluate_general_prediction.py  # Batch Energy/Force/Stress error
+├── ml_phonon_benchmark.py          # Phonon/Thermodynamics/DOS
+├── compare_metrics_phonon.py       # Phonon/Thermodynamics comparison
+├── poly_ranking.py                 # Polymorph ranking
+├── ref_energy.csv                  # Energy/Grouping table
+├── ref_xyz/                        # Reference xyz structures
+├── evaluation.xyz                  # Multi-frame labeled xyz
+├── Cocrystal_init_str/             # Initial Cocrystal structures
+├── Polymorph_init_str/             # Initial Polymorph structures
+├── phonon_init_str/                # Initial Phonon structures
 └── results/
-    ├── task_1/                           # Task 1 outputs (eval_results.csv)
-    ├── task_2/                           # Task 2 outputs
-    │   ├── optimized_xyz/                # Task 2: optimized structures
-    │   └── individual_results/           # Task 2: per-structure details
-    ├── task_3/                           # Task 3 outputs
-    │   ├── optimized_xyz/                # Task 3: optimized polymorphs
-    │   └── individual_results/           # Task 3: per-polymorph details
-    ├── task_4/                           # Task 4 outputs
-    │   ├── optimized_xyz/                # Task 4: optimized phonon structures
-    │   ├── individual_results/           # Task 4: per-material results
-    │   └── phonon_results/               # Task 4: phonon spectra, DOS, thermo
-    └── task_5/                           # Task 5 outputs
-        ├── gas/
-        │   ├── optimized_xyz/            # Task 5: gas optimized structures
-        │   └── individual_results/       # Task 5: per-molecule details
-        ├── solid/
-        │   ├── optimized_xyz/            # Task 5: solid optimized structures
-        │   └── individual_results/       # Task 5: per-structure details
-        ├── gas_qha/                      # Task 5: gas vibrational energy results
-        └── solid_qha/                    # Task 5: solid vibrational energy results
-     
+    ├── task_1/
+    ├── task_2/
+    ├── task_3/
+    ├── task_4/
+    └── phonon_results/             # Phonon/Thermodynamics output
+└── phonon_benchmark_summary_ref.csv
 ```
