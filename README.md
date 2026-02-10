@@ -15,7 +15,7 @@
 
 ## 1. Project Introduction
 
-This platform is designed for the automated benchmarking of Machine Learning Potential (MLP) models for organic molecular crystals. It supports both multi-GPU and single-GPU parallelism:
+This platform is designed for the automated benchmarking of Machine Learning Potential (MLP) models for organic molecular crystals. It supports both multi-GPU and single-GPU parallelism.
 
 - Batch Evaluation: Error assessment for forces, stresses, and (optionally) energies.
 - Batch Geometry Optimization: Automated structure relaxation.
@@ -23,7 +23,7 @@ This platform is designed for the automated benchmarking of Machine Learning Pot
 - Structural Analysis: Structure matching and RMSD comparison.
 - Ranking: Polymorph stability ranking.
 
-All scripts support command-line arguments.
+All scripts are fully configurable via command-line arguments.
 
 ---
 
@@ -43,12 +43,13 @@ All scripts support command-line arguments.
 
 | Task ID | Task Description | Script File | Main Input File/Directory | Main Output File/Directory |
 |---|---|---|---|---|
-| 1 | Batch xyz Energy/Force/Stress Eval | `evaluate_general_prediction.py` | `evaluation.xyz` | `results/task_1/eval_results.csv` |
-| 2-1 | Batch Structure Optimization | `batch_optimize.py` | `Cocrystal_init_str/` | `results/task_2/optimized_xyz/` |
-| 2-2 | Optimized Structure RMSD Comparison | `calculate_RMSD_batch.py` | `results/task_2/optimized_xyz/`, `ref_cif/` | `results/task_2/rmsd_results.csv` |
-| 3-1 | Polymorph Structure Optimization | `batch_optimize.py` | `Polymorph_init_str` | `results/task_3/optimized_xyz/`, `results/task_3/individual_results` |
+| 1 | Batch xyz Force/Stress/Energy(optional) Eval | `Task_1.py` | `Task_1.xyz` | `results/task_1/eval_results.csv` |
+| 2-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `Task_2_init_str/` | `results/task_2/optimized_xyz/` |
+| 2-2 | Phonon/Thermo/DOS Calculation | `Task_2_2.py` | `results/task_2/optimized_xyz/` | `results/task_2/phonon_results` |
+| 2-3 | Comparison between MLIP and DFT | `Task_2_3.py` | `phonon_benchmark_summary_ref.csv`, `results/task_2/phonon_results/ml_phonon_summary.csv` | `results/task_2/metrics_summary.csv` |
+| 3-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `Polymorph_init_str` | `results/task_3/optimized_xyz/`, `results/task_3/individual_results` |
 | 3-2 | Polymorph Group Ranking | `poly_ranking.py` | `results/task_3/individual_results/`, `ref_energy.csv` | `results/task_3/summary_by_polymorph.json` |
-| 4-1 | Phonon Structure Optimization | `batch_optimize.py` | `phonon_init_str/` | `results/task_4/optimized_xyz/` |
+| 4-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `phonon_init_str/` | `results/task_4/optimized_xyz/` |
 | 4-2 | ML Phonon/Thermo/DOS Calculation | `ml_phonon_benchmark.py` | `results/task_4/optimized_xyz/` | `results/task_4/phonon_results` |
 | 4-3 | Phonon/Thermo Metrics Comparison | `compare_metrics_phonon.py` | `phonon_benchmark_summary_ref.csv`, `results/task_4/phonon_results/ml_phonon_summary.csv` | `results/task_4/metrics_summary.csv` |
 
