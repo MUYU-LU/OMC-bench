@@ -1,5 +1,4 @@
-# OBenchmark Cookbook | Organic Molecular Crystal ML Potential Benchmarking Platform User Manual
-
+# OMC-bench for Machine-learned interatomic potential in Organic Molecular Crystals (OMCs)
 ---
 
 ## Table of Contents
@@ -16,12 +15,13 @@
 
 ## 1. Project Introduction
 
-This platform is designed for the automated benchmarking of machine learning potential (MLP) models for organic molecular crystals, supporting both multi-GPU and single-GPU parallelism:
+This platform is designed for the automated benchmarking of Machine Learning Potential (MLP) models for organic molecular crystals. It supports both multi-GPU and single-GPU parallelism:
 
-- Batch evaluation of energy/force/stress errors on structures.
-- Structure optimization and batch RMSD comparison.
-- Polymorph energy normalization and group ranking.
-- ML Phonon, Thermodynamics, and DOS calculations and benchmarking.
+- Batch Evaluation: Error assessment for forces, stresses, and (optionally) energies.
+- Batch Geometry Optimization: Automated structure relaxation.
+- Properties Calculation: Phonon spectra and thermodynamic properties.
+- Structural Analysis: Structure matching and RMSD comparison.
+- Ranking: Polymorph stability ranking.
 
 All scripts support command-line arguments.
 
@@ -29,8 +29,8 @@ All scripts support command-line arguments.
 
 ## 2. Quick Start
 
-1. **Install Dependencies** (Python>=3.9, ase, phonopy, numpy, pandas, scipy, tqdm, and the required ML potential packages).
-2. **Configure** `calculator_defs.json` (add the model name and model path).
+1. **Install Dependencies** (Python>=3.9, ase, phonopy, numpy, pandas, scipy, tqdm, and the your MLIP with ase calculator interface).
+2. **Configure** `Calculator_defs.json` (add the model name and model path).
 3. **Prepare Data**, including input structures, reference structures, and energy tables.
 4. **Select Script** according to the "Script-Task-File Mapping" table, check inputs, and run the task.
 5. **Check Results** in the output files or command-line output.
