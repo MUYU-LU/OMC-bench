@@ -44,16 +44,16 @@ All scripts are fully configurable via command-line arguments.
 | Task ID | Task Description | Script File | Main Input File/Directory | Main Output File/Directory |
 |---|---|---|---|---|
 | 1 | Batch xyz Force/Stress/Energy(optional) Eval | `Task_1.py` | `Task_1.xyz` | `results/task_1/eval_results.csv` |
-| 2-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `Task_2_init_str/` | `results/task_2/optimized_xyz/` |
+| 2-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `Task_2_init_str/` | `results/task_2/optimized_xyz/`, `results/task_2/individual_results` |
 | 2-2 | Phonon/Thermo/DOS Calculation | `Task_2_2.py` | `results/task_2/optimized_xyz/` | `results/task_2/phonon_results` |
 | 2-3 | Comparison between MLIP and DFT | `Task_2_3.py` | `phonon_benchmark_summary_ref.csv`, `results/task_2/phonon_results/ml_phonon_summary.csv` | `results/task_2/metrics_summary.csv` |
-| 3-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `Polymorph_init_str` | `results/task_3/optimized_xyz/`, `results/task_3/individual_results` |
-| 3-2 | Polymorph Group Ranking | `poly_ranking.py` | `results/task_3/individual_results/`, `ref_energy.csv` | `results/task_3/summary_by_polymorph.json` |
-| 4-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `phonon_init_str/` | `results/task_4/optimized_xyz/` |
-| 4-2 | ML Phonon/Thermo/DOS Calculation | `ml_phonon_benchmark.py` | `results/task_4/optimized_xyz/` | `results/task_4/phonon_results` |
-| 4-3 | Phonon/Thermo Metrics Comparison | `compare_metrics_phonon.py` | `phonon_benchmark_summary_ref.csv`, `results/task_4/phonon_results/ml_phonon_summary.csv` | `results/task_4/metrics_summary.csv` |
+| 3-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `Task_3_init_str/` | `results/task_3/optimized_xyz/`, `results/task_3/individual_results` |
+| 3-2 | Structure Matching | `Task_3_2.py` | `results/task_3/optimized_xyz/`, `Task_3_ref_cif/` | `results/task_3/summary_by_polymorph.json` |
+| 4-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `Task_4_init_str/` | `results/task_4/optimized_xyz/`, `results/task_4/individual_results` |
+| 4-2 | Polymorph Ranking | `Task_3_2.py` | `results/task_3/individual_results/`, `Task_4_ref_energy.csv` | `results/task_4/summary_by_polymorph.json` |
 
-> **Note:** All model configurations must be specified via `calculator_defs.json`.
+
+> **Note:** All model configurations must be specified via `Calculator_defs.json and Calculator_factory.py`.
 
 ---
 
