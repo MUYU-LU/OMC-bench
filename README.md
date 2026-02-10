@@ -69,61 +69,61 @@ All scripts are fully configurable via command-line arguments.
 
 ```bash
 python Task_1.py \
-    --xyz_file Task_1.xyz \
+    --xyz_file ../Structure_files/Task_1.xyz \
     --model_name mace_mp \
     --config_json Calculator_defs.json \
-    --output_csv results/task_1/eval_results.csv \
+    --output_csv ../results/task_1/eval_results.csv \
     --n_jobs 5
 ```
-
-**Input Requirements**:
-
-`Task_1.xyz`: Each frame must contain `REF_energy`, `REF_stress`, and `REF_forces` in the second line (comment line).
-
-**Output Content**:
-
-`results/task_1/eval_results.csv` — Error results table, containing per-frame errors and `results/task_1/eval_results_summary.txt` - total MAE/RMSE (collect yourself).
-
 ---
 
-### [Task 2] Structure Optimization & RMSD Benchmarking
+### [Task 2] Phonon & Thermodynamic Properties Benchmarking
 
-#### 1. Structure Optimization
+#### 1. Batch Structure Optimization
 
-**Script**: `batch_optimize.py`
+**Script**: `Tasks_234_optimize.py`
 
 **Example Command**:
 
 ```bash
-python batch_optimize.py \
-    --input_dir Cocrystal_init_str \
-    --output_dir results/task_2 \
+python Tasks_234_optimize.py \
+    --input_dir ../Structure_files/Task_2_init_str \
+    --output_dir ../results/task_2 \
     --model_name mace_mp \
-    --config_json calculator_defs.json \
-    --fmax 0.01 \
+    --config_json Calculator_defs.json \
+    --fmax 0.001 \
     --max_steps 3000 \
     --gpus 0 1 2 3 4 5 6 7 \
     --n_jobs 16
 ```
 
-**Input**: `.cif` structures in `Cocrystal_init_str/`.
+#### 2. Task_2_init_str
 
-**Output**: Optimized `.xyz` files in `results/task_2/optimized_xyz/`.
-
-#### 2. Batch RMSD Comparison
-
-**Script**: `calculate_RMSD_batch.py`
+**Script**: `Task_2_2.py`
 
 **Example Command**:
 
 ```bash
-python calculate_RMSD_batch.py \
-    --input_dir results/task_2/optimized_xyz \
-    --ref_dir ref_cif \
-    --output results/task_2/rmsd_results.csv
+python Task_2_2.py \
+    --input_dir ../results/task_2/optimized_xyz \
+    --outdir ../results/task_2/phonon_results \
+    --model_name mace_mp \
+    --config_json Calculator_defs.json \
+    --n_jobs 12
 ```
 
-**Output**: `results/task_2/rmsd_results.csv` — RMSD values between optimized structures and reference structures.
+#### 3. Comparison between MLIP and DFT
+
+**Script**: `Task_2_3.py`
+
+**Example Command**:
+
+```bash
+python Task_2_3.py \
+    --ref_csv ../Structure_files/Task_2_ref.csv \
+    --pred_csv ../results/task_2/phonon_results/ml_phonon_summary.csv \
+    --output ../results/task_2/metrics_summary.csv
+```
 
 ---
 
