@@ -43,7 +43,7 @@ All scripts are fully configurable via command-line arguments.
 
 | Task ID | Task Description | Script File | Main Input File/Directory | Main Output File/Directory |
 |---|---|---|---|---|
-| 1 | Batch xyz Force/Stress/Energy(optional) Eval | `Task_1.py` | `Task_1.xyz` | `results/task_1/eval_results.csv` |
+| 1 | Batch xyz Force/Stress/Energy(optional) Eval | `Task_1.py` | `Task_1.xyz` | `results/task_1/eval_results.csv`, `results/task_2/eval_results_summary.txt` |
 | 2-1 | Batch Structure Optimization | `Tasks_234_optimize.py` | `Task_2_init_str/` | `results/task_2/optimized_xyz/`, `results/task_2/individual_results` |
 | 2-2 | Phonon/Thermo/DOS Calculation | `Task_2_2.py` | `results/task_2/optimized_xyz/` | `results/task_2/phonon_results` |
 | 2-3 | Comparison between MLIP and DFT | `Task_2_3.py` | `phonon_benchmark_summary_ref.csv`, `results/task_2/phonon_results/ml_phonon_summary.csv` | `results/task_2/metrics_summary.csv` |
@@ -59,30 +59,30 @@ All scripts are fully configurable via command-line arguments.
 
 ## 4. Detailed Task Instructions
 
-### [Task 1] Batch Energy/Force/Stress Error Evaluation
+### [Task 1] Batch Force/Stress Error Evaluation
 
-**Purpose**: Perform batch error statistics for energy/force/stress on a multi-frame `evaluation.xyz` file.
+**Purpose**: Perform batch error statistics for force/stress on a multi-frame `Task_1.xyz` file.
 
-**Script**: `evaluate_general_prediction.py`
+**Script**: `Task_1.py`
 
 **Example Command**:
 
 ```bash
-python evaluate_general_prediction.py \
-    --xyz_file evaluation.xyz \
+python Task_1.py \
+    --xyz_file Task_1.xyz \
     --model_name mace_mp \
-    --config_json calculator_defs.json \
+    --config_json Calculator_defs.json \
     --output_csv results/task_1/eval_results.csv \
-    --n_jobs 20
+    --n_jobs 5
 ```
 
 **Input Requirements**:
 
-`evaluation.xyz`: Each frame must contain `REF_energy`, `REF_stress`, and `REF_forces` in the second line (comment line).
+`Task_1.xyz`: Each frame must contain `REF_energy`, `REF_stress`, and `REF_forces` in the second line (comment line).
 
 **Output Content**:
 
-`results/task_1/eval_results.csv` — Error results table, containing per-frame errors and total MAE/RMSE printed to the command line.
+`results/task_1/eval_results.csv` — Error results table, containing per-frame errors and `results/task_1/eval_results_summary.txt` - total MAE/RMSE (collect yourself).
 
 ---
 
